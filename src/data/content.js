@@ -308,7 +308,7 @@ export const aboutHighlights = [
 
 export const contactAssurances = [
   "Free 30-minute discovery call",
-  "Reply within 24 hours on weekdays",
+  "Reply within 1–2 days",
   "NDA-friendly — your ideas stay confidential",
   "Fixed-scope proposals — no open-ended billing surprises",
 ];

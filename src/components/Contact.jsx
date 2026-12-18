@@ -138,7 +138,7 @@ export default function Contact() {
         <SectionHeading
           sectionKey="contact"
           title="Tell me about your project"
-          subtitle="You'll get a reply within 24 hours on weekdays, with honest feedback on fit, scope and timeline."
+          subtitle="You'll get a reply within 1–2 days, with honest feedback on fit, scope and timeline."
         />
 
         <div className="grid gap-8 lg:grid-cols-5 lg:gap-12">
@@ -222,7 +222,7 @@ export default function Contact() {
                     </p>
                     <p className="mt-3 max-w-sm text-sm text-cream-muted">
                       Thanks for reaching out. {profile.firstName} will review your note and get
-                      back to you within 24 hours with next steps.
+                      back to you within 1–2 days with next steps.
                     </p>
                   </div>
                 ) : (
@@ -304,7 +304,7 @@ export default function Contact() {
                     >
                       {status === "sending"
                         ? "Sending…"
-                        : "Send message — I\u2019ll reply within 24h"}
+                        : "Send message — I\u2019ll reply within 1–2 days"}
                     </button>
                     <p className="mt-4 text-center text-xs text-muted">
                       Prefer email?{" "}
