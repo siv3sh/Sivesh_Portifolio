@@ -7,16 +7,16 @@ export const profile = {
   role: "AI Engineer",
   brandLine: brand.line,
   tagline:
-    "I help startups and teams turn AI ideas into production software — with clear timelines, weekly updates, and measurable results.",
+    "I build LLM apps, RAG pipelines and multi-agent systems for startups and product teams, and I own them from architecture to deployment.",
   availability: "Open to new opportunities",
 };
 
 /** Hero split-layout copy (HTML text — not baked into the photo) */
 export const heroCopy = {
-  greeting: "Hey I'm",
+  greeting: "Hey, I'm",
   lines: [
-    "Building intelligent solutions.",
-    "Shaping the future with AI.",
+    "AI systems that work in production,",
+    "not just in the demo.",
   ],
 };
 
@@ -41,9 +41,9 @@ export const sectionMeta = {
 
 export const heroStats = [
   { value: "1+", label: "Years shipping AI in production" },
-  { value: "35%", label: "Avg. retrieval accuracy gain" },
-  { value: "40%", label: "Less manual work for teams" },
-  { value: "100%", label: "End-to-end delivery ownership" },
+  { value: "35%", label: "RAG retrieval accuracy gain at UIAI" },
+  { value: "40%", label: "Less manual review in hiring screening" },
+  { value: "92%", label: "Retrieval accuracy on 3,000+ records" },
 ];
 
 export const trustPillars = [
@@ -51,25 +51,25 @@ export const trustPillars = [
     icon: "◎",
     title: "Clear communication",
     description:
-      "Weekly updates, plain-language demos, and no jargon walls — you always know where your project stands.",
+      "Weekly updates and plain-language demos, so you always know where the project stands.",
   },
   {
     icon: "⬡",
     title: "Production-first builds",
     description:
-      "Dockerized, documented, and deployable systems — not notebook prototypes that stall after the demo.",
+      "Dockerized, documented systems your team can deploy, not notebooks that stall after the demo.",
   },
   {
     icon: "✦",
     title: "Measurable outcomes",
     description:
-      "Every engagement ties to business metrics: time saved, accuracy gained, or cost reduced — tracked from day one.",
+      "Each project starts with the metric it should move, such as time saved or accuracy gained, and tracks it from day one.",
   },
   {
     icon: "◈",
     title: "Low-risk start",
     description:
-      "Discovery call and scoped proposal before any commitment. You approve the plan before build begins.",
+      "A free discovery call and a scoped proposal come first. Building starts only after you approve the plan.",
   },
 ];
 
@@ -277,10 +277,11 @@ export const experience = [
     location: "Remote",
     period: "Jan 2026 – Present",
     highlights: [
-      "Shipped a production AI support platform integrated with Infinity X — used daily by support teams",
-      "Built ticket risk classification and escalation pipelines that reduce manual triage",
-      "Delivered LLM-powered draft responses so agents resolve tickets faster",
-      "Architected scalable storage on Azure Cosmos DB for enterprise reliability",
+      "Built an in-house project and ticket platform for Infinity X, extended with agentic AI automation",
+      "Shipped Flask LLM microservices with LangChain and RAG (ChromaDB) for real-time support NLP",
+      "Added embedding-based related-ticket detection to surface duplicates and cut repeated agent work",
+      "Built LLM reply suggestions that draft context-aware responses for the support team",
+      "Owned Docker and Git CI/CD releases and the architecture on Azure Cosmos DB",
     ],
   },
   {
@@ -289,19 +290,19 @@ export const experience = [
     location: "Chennai",
     period: "Mar 2025 – Jul 2025",
     highlights: [
-      "Deployed autonomous workflows with AGNO and LangChain — cut repetitive ops work",
-      "Improved RAG retrieval accuracy by 35%, directly improving answer quality for users",
-      "Fine-tuned hiring automation: 25% better screening precision, 40% less manual review",
+      "Built multi-agent workflows with AGNO and LangChain, plus RAG pipelines with about 35% better retrieval accuracy",
+      "Deployed Flask LLM services with Ollama and vector search for internal real-time NLP tools",
+      "Fine-tuned hiring automation models: 25% better screening precision, 40% less manual review time",
     ],
   },
 ];
 
 export const aboutHighlights = [
-  "Trusted by teams at Ideaelan and UIAI Technologies to ship production AI",
-  "MSc in AI & ML — research published at ICAI; journal submission in review (Q1)",
-  "Full ownership: from architecture and build to deployment and handoff",
-  "Honest timelines, written scope, and weekly visibility — no surprise invoices",
-  "Winner, Best Innovation Award — SRM University Hackathon",
+  "Ships production AI as a Junior AI Engineer at Ideaelan, after a GenAI internship at UIAI Technologies",
+  "MSc in AI & ML at CHRIST University, with research presented at ICAI and a journal paper in review",
+  "Owns the whole build: architecture, code, deployment and handoff",
+  "Written scope, honest timelines and weekly updates",
+  "Best Innovation Award, SRM University Hackathon",
 ];
 
 export const contactAssurances = [
@@ -322,11 +323,11 @@ export const faqs = [
   },
   {
     q: "Do you work with early-stage startups?",
-    a: "Yes — especially teams that need one engineer to own architecture through launch, not just a prototype demo.",
+    a: "Yes, especially teams that need one engineer to own the work from architecture to launch.",
   },
   {
     q: "Can you work under NDA?",
-    a: "Absolutely. Sensitive product and data details stay confidential — happy to sign an NDA before deep technical discussion.",
+    a: "Yes. Product and data details stay confidential, and I'm glad to sign an NDA before we go into technical detail.",
   },
   {
     q: "What does communication look like during a build?",
@@ -334,6 +335,6 @@ export const faqs = [
   },
   {
     q: "How fast can you start?",
-    a: "Usually within 1–2 weeks of signed scope, depending on current capacity. Availability is shown on the site and updated as bookings fill.",
+    a: "Usually within 1–2 weeks of a signed scope, depending on current work.",
   },
 ];

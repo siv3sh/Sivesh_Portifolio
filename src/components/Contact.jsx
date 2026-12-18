@@ -137,8 +137,8 @@ export default function Contact() {
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           sectionKey="contact"
-          title={`Contact ${profile.fullName}`}
-          subtitle={`Reach out to ${profile.firstName} directly — reply within 24 hours with honest feedback on fit, scope, and timeline.`}
+          title="Tell me about your project"
+          subtitle="You'll get a reply within 24 hours on weekdays, with honest feedback on fit, scope and timeline."
         />
 
         <div className="grid gap-8 lg:grid-cols-5 lg:gap-12">
