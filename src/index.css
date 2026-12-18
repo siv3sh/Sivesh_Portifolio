@@ -27,8 +27,9 @@
   --color-charcoal: #eef0f4;
 
   /* Electric blue signal accent */
-  --color-accent: #3d6ef5;
-  --color-copper-primary: #3d6ef5;
+  /* Slightly deeper than #3d6ef5 so small accent text passes WCAG AA (4.5:1) */
+  --color-accent: #325fe0;
+  --color-copper-primary: #325fe0;
   --color-copper-light: #6b8ff8;
   --color-accent-dim: #2f57c7;
   --color-accent-2: #5b6578;
@@ -37,7 +38,7 @@
   /* Text on light */
   --color-cream: #16181f;
   --color-cream-muted: #5b6578;
-  --color-muted: #7a8496;
+  --color-muted: #646d80; /* was #7a8496 (3.3:1); now 4.5:1+ on all surfaces */
   --color-border: #d5dae3;
   --color-border-strong: #aeb6c5;
 }
@@ -66,6 +67,12 @@ body {
   line-height: 1.5;
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
+}
+
+/* Visible keyboard focus everywhere (mouse clicks don't show it) */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }
 
 img,
