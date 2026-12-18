@@ -15,7 +15,7 @@ export const resumeDoc = {
       school: "CHRIST (Deemed to be University)",
       degree: "M.Sc. Artificial Intelligence and Machine Learning",
       place: "Bangalore, Karnataka",
-      period: "Jul 2024 – Present",
+      period: "Jul 2024 – May 2026",
     },
     {
       school: "Yeldo Mar Baselios College (MGU)",
