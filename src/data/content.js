@@ -278,6 +278,7 @@ export const experience = [
     period: "Jan 2026 – Present",
     highlights: [
       "Built an in-house project and ticket platform for Infinity X, extended with agentic AI automation",
+      "Built ticket risk classification and escalation pipelines that reduce manual triage",
       "Shipped Flask LLM microservices with LangChain and RAG (ChromaDB) for real-time support NLP",
       "Added embedding-based related-ticket detection to surface duplicates and cut repeated agent work",
       "Built LLM reply suggestions that draft context-aware responses for the support team",
