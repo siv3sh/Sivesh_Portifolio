@@ -5,10 +5,9 @@ import {
   scrambleText,
   splitText,
   stagger,
-  utils,
 } from "animejs";
 import { brand } from "../../data/brand";
-import { heroStats, profile } from "../../data/content";
+import { profile } from "../../data/content";
 import { prefersReducedMotion, revealOnScroll } from "../../lib/animeMotion";
 
 const HEADLINES = [
@@ -34,7 +33,6 @@ export default function KineticWall() {
   const meterRef = useRef(null);
   const tagRef = useRef(null);
   const quadRefs = useRef([]);
-  const statRefs = useRef([]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -43,7 +41,6 @@ export default function KineticWall() {
     return revealOnScroll(root, (_el, reduced) => {
       const lines = lineRefs.current.filter(Boolean);
       const quads = quadRefs.current.filter(Boolean);
-      const stats = statRefs.current.filter(Boolean);
 
       const showAll = () => {
         lines.forEach((line) => {
@@ -51,9 +48,6 @@ export default function KineticWall() {
         });
         quads.forEach((q) => {
           q.style.opacity = "1";
-        });
-        stats.forEach((s) => {
-          s.style.opacity = "1";
         });
         if (tagRef.current) tagRef.current.style.opacity = "1";
         if (meterRef.current) meterRef.current.style.width = "100%";
@@ -120,39 +114,6 @@ export default function KineticWall() {
           i === 0 ? "-=300" : "-=520"
         );
       });
-
-      if (stats.length) {
-        tl.add(
-          stats,
-          {
-            opacity: [0, 1],
-            y: [14, 0],
-            duration: 650,
-            delay: stagger(70),
-          },
-          "-=450"
-        );
-
-        stats.forEach((stat) => {
-          const valueEl = stat.querySelector("[data-kw-metric]");
-          if (!valueEl) return;
-          const raw = valueEl.dataset.kwMetric || "";
-          const match = raw.match(/^(\d+(?:\.\d+)?)(.*)$/);
-          if (!match) return;
-          const target = Number(match[1]);
-          const suffix = match[2] || "";
-          const state = { v: 0 };
-          animate(state, {
-            v: target,
-            ease: "outExpo",
-            duration: 1400,
-            delay: 200,
-            onUpdate: () => {
-              valueEl.textContent = `${utils.round(state.v, 0)}${suffix}`;
-            },
-          });
-        });
-      }
 
       if (meterRef.current) {
         tl.add(
@@ -270,28 +231,6 @@ export default function KineticWall() {
             >
               {text}
             </p>
-          ))}
-        </div>
-
-        <div className="mt-8 grid max-w-2xl gap-2.5 sm:mt-10 sm:grid-cols-3 sm:gap-3">
-          {heroStats.slice(0, 3).map((stat, i) => (
-            <div
-              key={stat.label}
-              ref={(el) => {
-                statRefs.current[i] = el;
-              }}
-              className="border border-border bg-surface-raised/80 px-3 py-3 opacity-0 backdrop-blur-sm sm:px-4"
-            >
-              <p
-                data-kw-metric={stat.value}
-                className="font-heading text-xl font-medium tracking-[-0.03em] text-cream sm:text-2xl md:text-3xl"
-              >
-                {stat.value}
-              </p>
-              <p className="mt-1 font-mono-tech text-[9px] tracking-[0.12em] text-muted uppercase sm:text-[10px] sm:tracking-[0.14em]">
-                {stat.label}
-              </p>
-            </div>
           ))}
         </div>
 

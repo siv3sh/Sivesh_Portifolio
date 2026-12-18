@@ -116,7 +116,7 @@ export default function TrustBar() {
             data-trust-intro
             className="mt-6 font-heading text-[2rem] leading-[1.05] font-medium tracking-[-0.035em] text-cream opacity-0 md:text-[2.75rem]"
           >
-            Work with {profile.fullName}
+            Why teams hire {profile.firstName}
           </h2>
 
           <p

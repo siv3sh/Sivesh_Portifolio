@@ -8,7 +8,7 @@ import {
 } from "animejs";
 import SectionHeading from "./SectionHeading";
 import SignalFrame from "./effects/SignalFrame";
-import { aboutHighlights, profile, idealClients } from "../data/content";
+import { aboutHighlights, profile } from "../data/content";
 import { brand } from "../data/brand";
 import { prefersReducedMotion, revealOnScroll } from "../lib/animeMotion";
 
@@ -32,7 +32,6 @@ export default function About() {
   const copyRef = useRef(null);
   const listRef = useRef(null);
   const factsRef = useRef(null);
-  const clientsRef = useRef(null);
   const splitRef = useRef(null);
 
   useEffect(() => {
@@ -164,27 +163,10 @@ export default function About() {
       });
     });
 
-    const stopClients = revealOnScroll(clientsRef.current, (_el, isReduced) => {
-      const chips = clientsRef.current?.querySelectorAll("[data-about-client]");
-      if (!chips?.length) return;
-      if (isReduced || reduced) {
-        animate(chips, { opacity: 1, y: 0, duration: 1 });
-        return;
-      }
-      animate(chips, {
-        opacity: [0, 1],
-        y: [14, 0],
-        ease: "outExpo",
-        duration: 650,
-        delay: stagger(55),
-      });
-    });
-
     return () => {
       stopPanel();
       stopCopy();
       stopList();
-      stopClients();
       splitRef.current?.revert?.();
     };
   }, []);
@@ -320,23 +302,6 @@ export default function About() {
                 </li>
               ))}
             </ul>
-
-            <div ref={clientsRef} className="mt-10 border-t border-border pt-8">
-              <p className="font-mono-tech text-[10px] tracking-[0.2em] text-accent uppercase">
-                [Best fit]
-              </p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {idealClients.map((client) => (
-                  <span
-                    key={client}
-                    data-about-client
-                    className="border border-border px-3 py-2 font-mono-tech text-[10px] tracking-[0.1em] text-muted uppercase opacity-0"
-                  >
-                    {client}
-                  </span>
-                ))}
-              </div>
-            </div>
           </div>
         </div>
       </div>

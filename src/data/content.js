@@ -40,7 +40,7 @@ export const sectionMeta = {
 };
 
 export const heroStats = [
-  { value: "2+", label: "Years shipping AI in production" },
+  { value: "1+", label: "Years shipping AI in production" },
   { value: "35%", label: "Avg. retrieval accuracy gain" },
   { value: "40%", label: "Less manual work for teams" },
   { value: "100%", label: "End-to-end delivery ownership" },
@@ -208,7 +208,7 @@ export const projects = [
     ],
     impact: "65%",
     impactLabel: "Faster insight generation",
-    github: "https://github.com/siv3sh",
+    github: "https://github.com/siv3sh/Multi-Agent-Attrition-System",
     featured: true,
   },
   {
@@ -227,7 +227,7 @@ export const projects = [
     ],
     impact: "92%",
     impactLabel: "Retrieval accuracy",
-    github: "https://github.com/siv3sh",
+    github: "https://github.com/siv3sh/Christ-Career---Placements",
     featured: false,
   },
   {
