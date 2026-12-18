@@ -8,6 +8,7 @@ import {
 } from "animejs";
 import SectionHeading from "./SectionHeading";
 import SignalFrame from "./effects/SignalFrame";
+import CareerTimeline from "./CareerTimeline";
 import { aboutHighlights, profile } from "../data/content";
 import { brand } from "../data/brand";
 import { prefersReducedMotion, revealOnScroll } from "../lib/animeMotion";
@@ -302,6 +303,8 @@ export default function About() {
                 </li>
               ))}
             </ul>
+
+            <CareerTimeline />
           </div>
         </div>
       </div>
