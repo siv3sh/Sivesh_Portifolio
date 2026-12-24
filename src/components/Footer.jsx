@@ -1,5 +1,6 @@
 import { BrandMark, BrandWordmark } from "./brand";
 import { brand } from "../data/brand";
+import { venture } from "../data/content";
 
 function scrollToTop(e) {
   e.preventDefault();
@@ -24,6 +25,14 @@ export default function Footer() {
               <p className="mt-2 font-mono-tech text-[10px] tracking-widest text-muted uppercase">
                 © {year} · {brand.descriptor}
               </p>
+              <a
+                href={venture.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2 inline-block text-sm text-cream-muted transition-colors hover:text-accent"
+              >
+                {venture.title} <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
 

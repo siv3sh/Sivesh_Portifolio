@@ -226,8 +226,8 @@ export default function Projects() {
       <div className="mx-auto max-w-6xl">
         <SectionHeading
           sectionKey="projects"
-          title={`Selected work by ${profile.firstName}`}
-          subtitle="Visual case studies — system maps, the problem, what shipped, and the metric that mattered."
+          title="Selected work"
+          subtitle="Each case study shows the problem, the system that shipped and the metric it moved."
         />
 
         <div className="mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:flex-wrap sm:items-end sm:justify-between">

@@ -33,7 +33,7 @@ export default function CtaBand() {
                     Work with <span className="text-gradient">{profile.fullName}</span>
                   </h2>
                   <p className="mx-auto mt-4 max-w-xl text-cream-muted">
-                    Tell {profile.firstName} about your project. Reply within 24 hours with honest
+                    Tell {profile.firstName} about your project. Reply within 1–2 days with honest
                     feedback on scope, timeline, and fit.
                   </p>
                   <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">

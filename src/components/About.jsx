@@ -8,12 +8,14 @@ import {
 } from "animejs";
 import SectionHeading from "./SectionHeading";
 import SignalFrame from "./effects/SignalFrame";
-import { aboutHighlights, profile, idealClients } from "../data/content";
+import CareerTimeline from "./CareerTimeline";
+import { aboutHighlights, profile, venture } from "../data/content";
 import { brand } from "../data/brand";
 import { prefersReducedMotion, revealOnScroll } from "../lib/animeMotion";
 
 const FACTS = [
   ["Role", "Junior AI Engineer @ Ideaelan"],
+  ["Also", venture.title, venture.href],
   ["Education", "MSc AI & ML · CHRIST, Bangalore"],
   ["Focus", "RAG · Agents · LLM products"],
   ["Delivery", "Architecture → ship → handoff"],
@@ -32,7 +34,6 @@ export default function About() {
   const copyRef = useRef(null);
   const listRef = useRef(null);
   const factsRef = useRef(null);
-  const clientsRef = useRef(null);
   const splitRef = useRef(null);
 
   useEffect(() => {
@@ -164,27 +165,10 @@ export default function About() {
       });
     });
 
-    const stopClients = revealOnScroll(clientsRef.current, (_el, isReduced) => {
-      const chips = clientsRef.current?.querySelectorAll("[data-about-client]");
-      if (!chips?.length) return;
-      if (isReduced || reduced) {
-        animate(chips, { opacity: 1, y: 0, duration: 1 });
-        return;
-      }
-      animate(chips, {
-        opacity: [0, 1],
-        y: [14, 0],
-        ease: "outExpo",
-        duration: 650,
-        delay: stagger(55),
-      });
-    });
-
     return () => {
       stopPanel();
       stopCopy();
       stopList();
-      stopClients();
       splitRef.current?.revert?.();
     };
   }, []);
@@ -255,7 +239,7 @@ export default function About() {
                 </p>
 
                 <div ref={factsRef} className="mt-8 space-y-3 border-t border-border pt-6">
-                  {FACTS.map(([k, v]) => (
+                  {FACTS.map(([k, v, href]) => (
                     <div
                       key={k}
                       data-about-fact
@@ -264,7 +248,18 @@ export default function About() {
                       <span className="font-mono-tech text-[10px] tracking-[0.14em] text-muted uppercase">
                         {k}
                       </span>
-                      <span className="text-right text-cream-muted">{v}</span>
+                      {href ? (
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="link-underline text-right"
+                        >
+                          {v} <span aria-hidden="true">↗</span>
+                        </a>
+                      ) : (
+                        <span className="text-right text-cream-muted">{v}</span>
+                      )}
                     </div>
                   ))}
                 </div>
@@ -321,22 +316,7 @@ export default function About() {
               ))}
             </ul>
 
-            <div ref={clientsRef} className="mt-10 border-t border-border pt-8">
-              <p className="font-mono-tech text-[10px] tracking-[0.2em] text-accent uppercase">
-                [Best fit]
-              </p>
-              <div className="mt-4 flex flex-wrap gap-2">
-                {idealClients.map((client) => (
-                  <span
-                    key={client}
-                    data-about-client
-                    className="border border-border px-3 py-2 font-mono-tech text-[10px] tracking-[0.1em] text-muted uppercase opacity-0"
-                  >
-                    {client}
-                  </span>
-                ))}
-              </div>
-            </div>
+            <CareerTimeline />
           </div>
         </div>
       </div>

@@ -193,7 +193,7 @@ export default function Hero() {
       />
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-10 px-4 pt-24 pb-8 sm:px-6 sm:pt-28 sm:pb-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16 lg:pt-32 lg:pb-12">
-        <div className="order-2 lg:order-1">
+        <div className="order-1">
           <div className="hero-reveal flex flex-wrap items-center gap-2 opacity-0 sm:gap-3">
             <span className="crosshair shrink-0" aria-hidden="true" />
             <p className="label-mono text-accent">[{brand.monogram}]</p>
@@ -257,10 +257,10 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="order-1 flex justify-center lg:order-2 lg:justify-end">
+        <div className="order-2 flex justify-center lg:justify-end">
           <div
             ref={portraitRef}
-            className="hero-portrait-frame relative mx-auto w-full max-w-[16.5rem] opacity-0 sm:max-w-md lg:ml-auto lg:max-w-[26rem]"
+            className="hero-portrait-frame relative mx-auto w-full max-w-[15rem] opacity-0 sm:max-w-xs lg:ml-auto lg:max-w-[26rem]"
           >
             <div
               className="pointer-events-none absolute -inset-4 -z-10 bg-[radial-gradient(circle_at_center,color-mix(in_oklab,var(--color-accent)_18%,transparent),transparent_70%)] sm:-inset-6"

@@ -1,5 +1,5 @@
 import SectionHeading from "./SectionHeading";
-import { processSteps, idealClients, profile } from "../data/content";
+import { processSteps, idealClients } from "../data/content";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 
 function ProcessStep({ step, index }) {
@@ -39,8 +39,8 @@ export default function Process() {
       <div className="relative mx-auto max-w-6xl">
         <SectionHeading
           sectionKey="process"
-          title={`How ${profile.firstName} works with you`}
-          subtitle={`A transparent path with ${profile.fullName} — from first call to launched product.`}
+          title="How a project runs"
+          subtitle="Four steps from the first call to a launched product."
         />
 
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

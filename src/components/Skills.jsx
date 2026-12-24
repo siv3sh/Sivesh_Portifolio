@@ -5,7 +5,7 @@ import MagneticCard from "./effects/MagneticCard";
 import SignalFrame from "./effects/SignalFrame";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 import { prefersReducedMotion } from "../lib/animeMotion";
-import { skillCategories, profile } from "../data/content";
+import { skillCategories } from "../data/content";
 
 function SkillCard({ category, index }) {
   const rootMargin = index === 0 ? "0px 0px 120px 0px" : "0px 0px -50px 0px";
@@ -83,8 +83,8 @@ export default function Skills() {
       <div className="relative mx-auto max-w-6xl">
         <SectionHeading
           sectionKey="skills"
-          title={`${profile.firstName}'s toolkit`}
-          subtitle={`Technologies ${profile.fullName} uses to build reliable, scalable AI systems for clients.`}
+          title="Toolkit"
+          subtitle="The tools used day to day across LLMs, machine learning, backend and deployment."
         />
 
         <div className="flex w-full flex-col gap-6">

@@ -15,7 +15,7 @@ const BOOT_LINES = [
 ];
 
 /**
- * Full-viewport Anime.js boot sequence — plays once per session.
+ * Short Anime.js boot sequence — first visit only, under ~1s, any key or click skips.
  */
 export default function SystemBoot() {
   const [mounted, setMounted] = useState(false);
@@ -28,7 +28,7 @@ export default function SystemBoot() {
     setMounted(true);
     if (prefersReducedMotion()) return;
     try {
-      if (sessionStorage.getItem(SESSION_KEY) === "1") return;
+      if (localStorage.getItem(SESSION_KEY) === "1") return;
     } catch {
       /* ignore */
     }
@@ -51,14 +51,14 @@ export default function SystemBoot() {
       if (doneRef.current) return;
       doneRef.current = true;
       try {
-        sessionStorage.setItem(SESSION_KEY, "1");
+        localStorage.setItem(SESSION_KEY, "1");
       } catch {
         /* ignore */
       }
 
       animate(root, {
         opacity: [1, 0],
-        duration: 520,
+        duration: 240,
         ease: "inOutQuad",
         onComplete: () => {
           document.body.style.overflow = "";
@@ -68,12 +68,12 @@ export default function SystemBoot() {
     };
 
     const onSkip = (e) => {
-      if (e.type === "keydown" && e.key !== "Escape" && e.key !== "Enter" && e.key !== " ") {
-        return;
-      }
-      e.preventDefault?.();
+      if (e.type === "keydown" && e.key === " ") e.preventDefault();
       finish();
     };
+
+    // Hard cap so the first view is never held back for long.
+    const capTimer = window.setTimeout(finish, 800);
 
     window.addEventListener("keydown", onSkip);
     root.addEventListener("click", onSkip);
@@ -86,8 +86,8 @@ export default function SystemBoot() {
     tl.add(bars, {
       scaleX: [0, 1],
       opacity: [0, 1],
-      duration: 700,
-      delay: stagger(90),
+      duration: 300,
+      delay: stagger(30),
     });
 
     if (mark) {
@@ -96,9 +96,9 @@ export default function SystemBoot() {
         {
           opacity: [0, 1],
           scale: [0.86, 1],
-          duration: 900,
+          duration: 300,
         },
-        "-=200"
+        "-=250"
       );
     }
 
@@ -107,10 +107,10 @@ export default function SystemBoot() {
       {
         opacity: [0, 1],
         x: [-18, 0],
-        duration: 520,
-        delay: stagger(140),
+        duration: 250,
+        delay: stagger(35),
       },
-      "-=400"
+      "-=250"
     );
 
     if (status) {
@@ -118,9 +118,9 @@ export default function SystemBoot() {
         status,
         {
           opacity: [0, 1],
-          duration: 200,
+          duration: 120,
         },
-        "-=200"
+        "-=250"
       );
       tl.add(
         status,
@@ -130,7 +130,7 @@ export default function SystemBoot() {
             from: "left",
             cursor: false,
           }),
-          duration: 900,
+          duration: 350,
           ease: "outExpo",
         },
         "<"
@@ -142,16 +142,16 @@ export default function SystemBoot() {
         progress,
         {
           width: ["0%", "100%"],
-          duration: 1600,
+          duration: 600,
           ease: "inOut(3)",
         },
-        "-=700"
+        "-=500"
       );
     }
 
-    tl.add({}, { duration: 380 });
 
     return () => {
+      window.clearTimeout(capTimer);
       window.removeEventListener("keydown", onSkip);
       root.removeEventListener("click", onSkip);
       tl.pause();
@@ -230,7 +230,7 @@ export default function SystemBoot() {
         </div>
 
         <p className="mt-4 font-mono-tech text-[10px] tracking-[0.16em] text-[#7a8496] uppercase">
-          Click / Esc / Enter to skip
+          Click or press any key to skip
         </p>
       </div>
     </div>,

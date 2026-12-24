@@ -3,7 +3,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SectionHeading from "./SectionHeading";
 import MagneticCard from "./effects/MagneticCard";
-import { experience, profile } from "../data/content";
+import { experience } from "../data/content";
 
 export default function Experience() {
   const sectionRef = useRef(null);
@@ -62,8 +62,8 @@ export default function Experience() {
       <div className="relative mx-auto max-w-6xl">
         <SectionHeading
           sectionKey="experience"
-          title={`${profile.fullName}'s experience`}
-          subtitle={`Where ${profile.firstName} has shipped AI in production — the same standards brought to every client engagement.`}
+          title="Experience"
+          subtitle="Where this work has shipped to production."
         />
 
         <div className="relative">

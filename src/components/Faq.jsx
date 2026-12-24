@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import { animate } from "animejs";
 import SectionHeading from "./SectionHeading";
-import { faqs, profile } from "../data/content";
+import { faqs } from "../data/content";
 import { prefersReducedMotion } from "../lib/animeMotion";
 
 function FaqItem({ item, index, open, onToggle }) {
@@ -64,7 +64,7 @@ export default function Faq() {
         <SectionHeading
           sectionKey="faq"
           title="Questions before we talk"
-          subtitle={`Straight answers about working with ${profile.firstName} — scope, communication, NDAs, and how projects kick off.`}
+          subtitle="Scope, communication, NDAs and how projects start."
         />
 
         <div className="space-y-3">
