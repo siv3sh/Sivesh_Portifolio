@@ -40,7 +40,7 @@ export const sectionMeta = {
 };
 
 export const heroStats = [
-  { value: "1+", label: "Years shipping AI in production" },
+  { value: "~1", label: "Year building production AI" },
   { value: "35%", label: "RAG retrieval accuracy gain at UIAI" },
   { value: "40%", label: "Less manual review in hiring screening" },
   { value: "92%", label: "Retrieval accuracy on 3,000+ records" },
@@ -231,41 +231,41 @@ export const projects = [
     featured: false,
   },
   {
-    title: "Mental Health Risk Detection & Response Agent",
-    focus: "On-device · NLP",
-    diagram: "local",
-    stack: ["RoBERTa", "Mistral", "Streamlit", "Ollama"],
+    title: "Money Track",
+    focus: "LangGraph · Full-stack",
+    diagram: "ledger",
+    stack: ["Python", "FastAPI", "LangGraph", "PostgreSQL", "React", "Docker"],
     problem:
-      "Sensitive mental-health screening required accuracy and privacy — cloud APIs were not an option.",
+      "Turning bank SMS alerts from seven Indian banks into one categorised spending ledger.",
     description:
-      "Fine-tuned classifier plus local LLM responses so risk detection and support run entirely on-device.",
+      "A live web app that builds the ledger from SMS alerts, with a LangGraph pipeline for bank statement imports.",
     metrics: [
-      "88% classification accuracy",
-      "Zero data sent to external APIs",
-      "Production-ready local inference stack",
+      "SMS alerts from seven Indian banks",
+      "Statement rows categorised and validated",
+      "Uncertain rows held for review",
     ],
-    impact: "88%",
-    impactLabel: "Classification accuracy",
-    github: "https://github.com/siv3sh",
+    impact: "7",
+    impactLabel: "Indian banks covered",
+    live: "https://tally.nuential.com",
     featured: false,
   },
   {
-    title: "Automated HR Management System",
-    focus: "Full-stack · Ops",
-    diagram: "fullstack",
-    stack: ["Python", "Flask", "PostgreSQL", "React", "Docker"],
+    title: "LeadScore",
+    focus: "Machine learning · Full-stack",
+    diagram: "scoring",
+    stack: ["TypeScript", "React", "Supabase", "Razorpay"],
     problem:
-      "Employee lifecycle management was fragmented across tools with no single source of truth.",
+      "Ranking a business's sales leads by how likely each one is to convert.",
     description:
-      "Full-stack HR platform with secure API, React UI, and optimized database — containerized for reliable deployment.",
+      "A live web app that scores leads with a logistic regression model written from scratch in TypeScript.",
     metrics: [
-      "200+ employee records managed",
-      "End-to-end lifecycle in one system",
-      "Containerised for consistent deployments",
+      "Leads from CSV, Excel or a synced Google Sheet",
+      "Logistic regression written from scratch",
+      "Checked with cross-validated AUC",
     ],
-    impact: "200+",
-    impactLabel: "Records managed",
-    github: "https://github.com/siv3sh",
+    impact: "3",
+    impactLabel: "Ways to bring in leads",
+    live: "https://leadscore.nuential.com",
     featured: false,
   },
 ];
@@ -277,7 +277,7 @@ export const experience = [
     location: "Remote",
     period: "Jan 2026 – Present",
     highlights: [
-      "Built an in-house project and ticket platform for Infinity X, extended with agentic AI automation",
+      "Built a project and ticket management platform for a client, with agentic AI automation",
       "Built ticket risk classification and escalation pipelines that reduce manual triage",
       "Shipped Flask LLM microservices with LangChain and RAG (ChromaDB) for real-time support NLP",
       "Added embedding-based related-ticket detection to surface duplicates and cut repeated agent work",
@@ -289,7 +289,7 @@ export const experience = [
     role: "GenAI Intern",
     company: "UIAI Technologies",
     location: "Chennai",
-    period: "Mar 2025 – Jul 2025",
+    period: "Apr 2025 – May 2025",
     highlights: [
       "Built multi-agent workflows with AGNO and LangChain, plus RAG pipelines with about 35% better retrieval accuracy",
       "Deployed Flask LLM services with Ollama and vector search for internal real-time NLP tools",
