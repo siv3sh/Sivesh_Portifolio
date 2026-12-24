@@ -4,8 +4,8 @@
 const diagrams = {
   agents: AgentsDiagram,
   rag: RagDiagram,
-  local: LocalDiagram,
-  fullstack: FullstackDiagram,
+  ledger: LedgerDiagram,
+  scoring: ScoringDiagram,
 };
 
 export default function ProjectDiagram({ type = "rag", className = "" }) {
@@ -112,60 +112,34 @@ function RagDiagram() {
   );
 }
 
-function LocalDiagram() {
+function LedgerDiagram() {
   return (
     <svg viewBox="0 0 320 160" className="h-full w-full flex-1" preserveAspectRatio="xMidYMid meet">
-      <rect
-        x="40"
-        y="24"
-        width="240"
-        height="112"
-        fill="none"
-        stroke="#3d6ef5"
-        strokeOpacity="0.35"
-        strokeDasharray="4 3"
-      />
-      <text
-        x="160"
-        y="18"
-        textAnchor="middle"
-        fill="#6b8ff8"
-        fontSize="7"
-        fontFamily="JetBrains Mono, ui-monospace, monospace"
-        letterSpacing="0.12em"
-      >
-        ON-DEVICE BOUNDARY
-      </text>
-      <Wire x1="100" y1="80" x2="140" y2="80" />
-      <Wire x1="196" y1="80" x2="230" y2="80" />
-      <Node x={44} y={69} label="SIGNAL" />
-      <Node x={140} y={69} label="RoBERTa" accent />
-      <Node x={230} y={69} label="MISTRAL" accent />
-      <text
-        x="160"
-        y="128"
-        textAnchor="middle"
-        fill="#5b6578"
-        fontSize="7"
-        fontFamily="JetBrains Mono, ui-monospace, monospace"
-      >
-        ZERO EXTERNAL API
-      </text>
+      <Wire x1="76" y1="39" x2="132" y2="80" />
+      <Wire x1="76" y1="119" x2="132" y2="80" />
+      <Wire x1="188" y1="80" x2="244" y2="39" />
+      <Wire x1="188" y1="80" x2="244" y2="119" />
+      <Node x={20} y={28} label="SMS ALERTS" />
+      <Node x={20} y={108} label="STATEMENTS" />
+      <Node x={132} y={69} label="LANGGRAPH" accent />
+      <Node x={244} y={28} label="LEDGER" accent />
+      <Node x={244} y={108} label="REVIEW" />
     </svg>
   );
 }
 
-function FullstackDiagram() {
+function ScoringDiagram() {
   return (
     <svg viewBox="0 0 320 160" className="h-full w-full flex-1" preserveAspectRatio="xMidYMid meet">
-      <Wire x1="76" y1="48" x2="132" y2="80" />
-      <Wire x1="76" y1="112" x2="132" y2="80" />
+      <Wire x1="76" y1="39" x2="132" y2="80" />
+      <Wire x1="76" y1="80" x2="132" y2="80" />
+      <Wire x1="76" y1="121" x2="132" y2="80" />
       <Wire x1="188" y1="80" x2="244" y2="80" />
-      <Node x={20} y={36} label="REACT UI" />
-      <Node x={20} y={100} label="API" />
-      <Node x={132} y={69} label="FLASK" accent />
-      <Node x={244} y={69} label="POSTGRES" accent />
-      <Node x={132} y={120} label="DOCKER" />
+      <Node x={20} y={28} label="CSV" />
+      <Node x={20} y={69} label="EXCEL" />
+      <Node x={20} y={110} label="SHEETS" />
+      <Node x={132} y={69} label="MODEL" accent />
+      <Node x={244} y={69} label="RANKING" accent />
     </svg>
   );
 }

@@ -40,7 +40,7 @@ export const sectionMeta = {
 };
 
 export const heroStats = [
-  { value: "2+", label: "Years shipping AI in production" },
+  { value: "~1", label: "Year building production AI" },
   { value: "35%", label: "Avg. retrieval accuracy gain" },
   { value: "40%", label: "Less manual work for teams" },
   { value: "100%", label: "End-to-end delivery ownership" },
@@ -231,41 +231,41 @@ export const projects = [
     featured: false,
   },
   {
-    title: "Mental Health Risk Detection & Response Agent",
-    focus: "On-device · NLP",
-    diagram: "local",
-    stack: ["RoBERTa", "Mistral", "Streamlit", "Ollama"],
+    title: "Money Track",
+    focus: "LangGraph · Full-stack",
+    diagram: "ledger",
+    stack: ["Python", "FastAPI", "LangGraph", "PostgreSQL", "React", "Docker"],
     problem:
-      "Sensitive mental-health screening required accuracy and privacy — cloud APIs were not an option.",
+      "Turning bank SMS alerts from seven Indian banks into one categorised spending ledger.",
     description:
-      "Fine-tuned classifier plus local LLM responses so risk detection and support run entirely on-device.",
+      "A live web app that builds the ledger from SMS alerts, with a LangGraph pipeline for bank statement imports.",
     metrics: [
-      "88% classification accuracy",
-      "Zero data sent to external APIs",
-      "Production-ready local inference stack",
+      "SMS alerts from seven Indian banks",
+      "Statement rows categorised and validated",
+      "Uncertain rows held for review",
     ],
-    impact: "88%",
-    impactLabel: "Classification accuracy",
-    github: "https://github.com/siv3sh",
+    impact: "7",
+    impactLabel: "Indian banks covered",
+    live: "https://tally.nuential.com",
     featured: false,
   },
   {
-    title: "Automated HR Management System",
-    focus: "Full-stack · Ops",
-    diagram: "fullstack",
-    stack: ["Python", "Flask", "PostgreSQL", "React", "Docker"],
+    title: "LeadScore",
+    focus: "Machine learning · Full-stack",
+    diagram: "scoring",
+    stack: ["TypeScript", "React", "Supabase", "Razorpay"],
     problem:
-      "Employee lifecycle management was fragmented across tools with no single source of truth.",
+      "Ranking a business's sales leads by how likely each one is to convert.",
     description:
-      "Full-stack HR platform with secure API, React UI, and optimized database — containerized for reliable deployment.",
+      "A live web app that scores leads with a logistic regression model written from scratch in TypeScript.",
     metrics: [
-      "200+ employee records managed",
-      "End-to-end lifecycle in one system",
-      "Containerised for consistent deployments",
+      "Leads from CSV, Excel or a synced Google Sheet",
+      "Logistic regression written from scratch",
+      "Checked with cross-validated AUC",
     ],
-    impact: "200+",
-    impactLabel: "Records managed",
-    github: "https://github.com/siv3sh",
+    impact: "3",
+    impactLabel: "Ways to bring in leads",
+    live: "https://leadscore.nuential.com",
     featured: false,
   },
 ];
@@ -277,7 +277,7 @@ export const experience = [
     location: "Remote",
     period: "Jan 2026 – Present",
     highlights: [
-      "Shipped a production AI support platform integrated with Infinity X — used daily by support teams",
+      "Built a project and ticket management platform for a client, with agentic AI automation",
       "Built ticket risk classification and escalation pipelines that reduce manual triage",
       "Delivered LLM-powered draft responses so agents resolve tickets faster",
       "Architected scalable storage on Azure Cosmos DB for enterprise reliability",
@@ -287,7 +287,7 @@ export const experience = [
     role: "GenAI Intern",
     company: "UIAI Technologies",
     location: "Chennai",
-    period: "Mar 2025 – Jul 2025",
+    period: "Apr 2025 – May 2025",
     highlights: [
       "Deployed autonomous workflows with AGNO and LangChain — cut repetitive ops work",
       "Improved RAG retrieval accuracy by 35%, directly improving answer quality for users",
@@ -298,7 +298,7 @@ export const experience = [
 
 export const aboutHighlights = [
   "Trusted by teams at Ideaelan and UIAI Technologies to ship production AI",
-  "MSc in AI & ML — research published at ICAI; journal submission in review (Q1)",
+  "MSc in AI & ML — research presented at ICAI; journal submission in review (Q1)",
   "Full ownership: from architecture and build to deployment and handoff",
   "Honest timelines, written scope, and weekly visibility — no surprise invoices",
   "Winner, Best Innovation Award — SRM University Hackathon",

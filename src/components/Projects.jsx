@@ -97,12 +97,12 @@ function FeaturedCase({ project, index }) {
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
-              href={project.github}
+              href={project.live || project.github}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-neon px-5 py-2.5"
             >
-              View source
+              {project.live ? "View live" : "View source"}
             </a>
             <a
               href="#contact"
@@ -157,12 +157,12 @@ function CaseCard({ project, index }) {
             </p>
           </div>
           <a
-            href={project.github}
+            href={project.live || project.github}
             target="_blank"
             rel="noopener noreferrer"
             className="font-mono-tech text-[11px] tracking-[0.14em] text-accent uppercase transition-[gap] hover:gap-2 inline-flex items-center gap-1"
           >
-            Source <span aria-hidden="true">→</span>
+            {project.live ? "Live" : "Source"} <span aria-hidden="true">→</span>
           </a>
         </div>
       </div>
