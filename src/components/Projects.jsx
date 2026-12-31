@@ -106,6 +106,15 @@ function FeaturedCase({ project, index }) {
                 {project.live ? "View live" : "View source"}
               </a>
             )}
+            {project.caseStudy && (
+              <a
+                href={project.caseStudy}
+                aria-label={`Read the ${project.title} case study`}
+                className="font-mono-tech text-[11px] tracking-[0.16em] text-accent uppercase"
+              >
+                Read case →
+              </a>
+            )}
             <a
               href="#contact"
               className="font-mono-tech text-[11px] tracking-[0.16em] text-muted uppercase transition-colors hover:text-accent"

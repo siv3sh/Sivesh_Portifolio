@@ -63,10 +63,10 @@ export const resumeDoc = {
         "Live web app that ranks a business's sales leads by likelihood to convert, using a logistic regression model written from scratch in TypeScript and checked with cross-validated AUC.",
     },
     {
-      title: "Multi-Agent AI Attrition Analysis System",
-      stack: "LangChain · Python · Streamlit · Docker · RAG",
+      title: "AttriBot: HR Attrition Assistant",
+      stack: "Python · Streamlit · ChromaDB · Gemini · Pandas",
       blurb:
-        "LangChain agents for data processing, statistical analysis and attrition prediction, making HR insights 65% faster, with ChromaDB RAG for plain-language queries.",
+        "RAG assistant that indexes HR spreadsheets and documents in ChromaDB, answers plain-language questions with Gemini and shows the source files behind each answer.",
     },
     {
       title: "Career Placement Assistant AI Agent",

@@ -199,43 +199,6 @@ export const skillCategories = [
 
 export const projects = [
   {
-    title: "Multi-Agent AI Attrition Analysis System",
-    focus: "Multi-agent · RAG",
-    diagram: "agents",
-    stack: ["LangChain", "Python", "Streamlit", "Docker", "RAG", "ChromaDB"],
-    problem:
-      "HR teams spent hours pulling reports manually and couldn't query employee data in plain language.",
-    description:
-      "Built a multi-agent system that processes HR data, runs analysis, and answers natural-language questions — replacing manual report workflows.",
-    metrics: [
-      "65% faster HR insight generation",
-      "Self-serve analytics for non-technical staff",
-      "Deployed with Docker for easy rollout",
-    ],
-    impact: "65%",
-    impactLabel: "Faster insight generation",
-    github: "https://github.com/siv3sh/Multi-Agent-Attrition-System",
-    featured: true,
-  },
-  {
-    title: "Career Placement Assistant AI Agent",
-    focus: "RAG · Retrieval",
-    diagram: "rag",
-    stack: ["Python", "Streamlit", "RAG", "Groq API", "ChromaDB"],
-    problem:
-      "Placement data lived in spreadsheets — advisors couldn't quickly answer student and recruiter questions.",
-    description:
-      "RAG-powered assistant over 3,000+ placement records with accurate retrieval for salary, hiring, and branch-level queries.",
-    metrics: [
-      "92% retrieval accuracy on real queries",
-      "3,000+ records searchable instantly",
-      "Handles complex multi-part questions",
-    ],
-    impact: "92%",
-    impactLabel: "Retrieval accuracy",
-    featured: false,
-  },
-  {
     title: "Tally (Money Track)",
     focus: "LangGraph · Full-stack",
     diagram: "ledger",
@@ -253,7 +216,7 @@ export const projects = [
     impactLabel: "Indian banks covered",
     live: "https://tally.nuential.com",
     caseStudy: "/work/tally",
-    featured: false,
+    featured: true,
   },
   {
     title: "LeadScore",
@@ -273,6 +236,43 @@ export const projects = [
     impactLabel: "Ways to bring in leads",
     live: "https://leadscore.nuential.com",
     caseStudy: "/work/leadscore",
+    featured: false,
+  },
+  {
+    title: "AttriBot: HR Attrition Assistant",
+    focus: "RAG · HR analytics",
+    diagram: "rag",
+    stack: ["Python", "Streamlit", "RAG", "ChromaDB", "Gemini", "Pandas"],
+    problem:
+      "HR records sit in separate spreadsheets and documents, so simple attrition questions take manual digging.",
+    description:
+      "A RAG assistant that indexes HR files in ChromaDB and answers plain-language questions with Gemini.",
+    metrics: [
+      "Accepts CSV, PDF, Word and text files",
+      "Shows the source files behind each answer",
+      "Masks emails and phone numbers in uploaded documents (not CSVs)",
+    ],
+    impact: "4",
+    impactLabel: "File types supported",
+    github: "https://github.com/siv3sh/attribot-",
+    featured: false,
+  },
+  {
+    title: "Career Placement Assistant AI Agent",
+    focus: "RAG · Retrieval",
+    diagram: "rag",
+    stack: ["Python", "Streamlit", "RAG", "Groq API", "ChromaDB"],
+    problem:
+      "Placement data lived in spreadsheets — advisors couldn't quickly answer student and recruiter questions.",
+    description:
+      "RAG-powered assistant over 3,000+ placement records with accurate retrieval for salary, hiring, and branch-level queries.",
+    metrics: [
+      "92% retrieval accuracy on real queries",
+      "3,000+ records searchable instantly",
+      "Handles complex multi-part questions",
+    ],
+    impact: "92%",
+    impactLabel: "Retrieval accuracy",
     featured: false,
   },
 ];
