@@ -15,7 +15,7 @@ function ProcessStep({ step, index }) {
         <div className="gradient-border-inner flex h-full flex-col p-6 md:p-7">
           <div className="flex items-start justify-between gap-4">
             <span className="font-mono-tech text-3xl font-bold text-cream/15">{step.step}</span>
-            <span className="shrink-0 border border-border px-3 py-1 font-mono-tech text-[10px] tracking-wider text-muted uppercase">
+            <span className="shrink-0 border border-border px-3 py-1 font-mono-tech text-[11px] tracking-wider text-muted uppercase">
               {step.duration}
             </span>
           </div>

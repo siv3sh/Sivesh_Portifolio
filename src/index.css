@@ -496,10 +496,45 @@ h4 {
   width: 1px;
 }
 
-.hero-name-split .char,
-.hero-name-split span {
+/* Hero entrance. Text moves without fading: at opacity 0 it would delay the largest paint. */
+@keyframes hero-rise {
+  from {
+    transform: translateY(var(--rise, 22px));
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-char {
+  from {
+    opacity: 0;
+    transform: translateY(36px) rotateX(-60deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-reveal,
+.hero-stat,
+.hero-portrait-frame {
+  animation: hero-rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 65ms);
+}
+
+.hero-portrait-frame {
+  --rise: 32px;
+  animation-duration: 1s;
+}
+
+.hero-name-split .char {
   display: inline-block;
+  white-space: pre;
   transform-origin: 50% 100%;
+  animation: hero-char 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 26ms);
 }
 
 .signal-frame {
@@ -603,7 +638,7 @@ h4 {
   border: 1px solid var(--color-border-strong);
   color: var(--color-accent);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.12em;
   background: transparent;
 }
@@ -639,7 +674,7 @@ h4 {
 .brand-wordmark-tag,
 .brand-wordmark-descriptor {
   font-family: var(--font-mono);
-  font-size: 9px;
+  font-size: 11px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
   color: var(--color-muted);
@@ -659,11 +694,13 @@ h4 {
     transform: none;
   }
   .brand-marquee-track,
-  .signal-dot::after {
-    animation: none;
-  }
+  .signal-dot::after,
   .hero-reveal,
   .hero-stat,
+  .hero-portrait-frame,
+  .hero-name-split .char {
+    animation: none;
+  }
   [data-heading-part],
   .resume-sheet,
   .resume-reveal {

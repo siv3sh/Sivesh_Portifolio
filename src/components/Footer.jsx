@@ -1,6 +1,7 @@
 import { BrandMark, BrandWordmark } from "./brand";
 import { brand } from "../data/brand";
 import { venture } from "../data/content";
+import { useNow } from "../hooks/useNow";
 
 function scrollToTop(e) {
   e.preventDefault();
@@ -8,7 +9,7 @@ function scrollToTop(e) {
 }
 
 export default function Footer() {
-  const year = new Date().getFullYear();
+  const year = useNow().getUTCFullYear();
 
   return (
     <footer className="relative px-6 py-12">
@@ -22,7 +23,7 @@ export default function Footer() {
             <BrandMark size="md" />
             <div>
               <BrandWordmark size="sm" showTag />
-              <p className="mt-2 font-mono-tech text-[10px] tracking-widest text-muted uppercase">
+              <p className="mt-2 font-mono-tech text-[11px] tracking-widest text-muted uppercase">
                 © {year} · {brand.descriptor}
               </p>
               <a

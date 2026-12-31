@@ -17,7 +17,7 @@ function SectionLabel({ num, children }) {
   return (
     <div className="mb-4 flex items-center gap-3">
       <span className="crosshair shrink-0" aria-hidden="true" />
-      <span className="font-mono-tech text-[10px] tracking-[0.22em] text-accent uppercase">
+      <span className="font-mono-tech text-[11px] tracking-[0.22em] text-accent uppercase">
         {num}
       </span>
       <span className="rule-strong max-w-10 flex-1" />
@@ -224,7 +224,7 @@ export default function ResumePreview() {
               />
               <div className="scanlines pointer-events-none absolute inset-0 opacity-30" aria-hidden="true" />
             </div>
-            <div className="mt-2 space-y-1 text-left font-mono-tech text-[10px] tracking-[0.12em] text-muted uppercase md:text-right">
+            <div className="mt-2 space-y-1 text-left font-mono-tech text-[11px] tracking-[0.12em] text-muted uppercase md:text-right">
               <p>{doc.phone}</p>
               <button
                 type="button"
@@ -245,7 +245,7 @@ export default function ResumePreview() {
               href={link.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="border border-border px-3 py-1.5 font-mono-tech text-[10px] tracking-[0.16em] text-cream uppercase transition-colors hover:border-accent hover:text-accent"
+              className="border border-border px-3 py-1.5 font-mono-tech text-[11px] tracking-[0.16em] text-cream uppercase transition-colors hover:border-accent hover:text-accent"
             >
               [{link.label}]
             </a>
@@ -262,7 +262,7 @@ export default function ResumePreview() {
               key={item.id}
               type="button"
               onClick={() => jumpTo(item.id)}
-              className="shrink-0 border border-transparent px-2.5 py-2 font-mono-tech text-[10px] tracking-[0.14em] text-muted uppercase transition-colors hover:border-accent hover:text-accent"
+              className="shrink-0 border border-transparent px-2.5 py-2 font-mono-tech text-[11px] tracking-[0.14em] text-muted uppercase transition-colors hover:border-accent hover:text-accent"
             >
               {item.label}
             </button>
@@ -280,7 +280,7 @@ export default function ResumePreview() {
                       {ed.degree}
                     </p>
                     <p className="mt-1 text-sm text-cream-muted">{ed.school}</p>
-                    <p className="mt-1 font-mono-tech text-[10px] tracking-[0.12em] text-muted uppercase">
+                    <p className="mt-1 font-mono-tech text-[11px] tracking-[0.12em] text-muted uppercase">
                       {ed.place} · {ed.period}
                     </p>
                   </li>
@@ -293,7 +293,7 @@ export default function ResumePreview() {
               <div className="space-y-4">
                 {doc.skillGroups.map((group) => (
                   <div key={group.label}>
-                    <p className="mb-2 font-mono-tech text-[10px] tracking-[0.18em] text-accent uppercase">
+                    <p className="mb-2 font-mono-tech text-[11px] tracking-[0.18em] text-accent uppercase">
                       {group.label}
                     </p>
                     <div className="flex flex-wrap gap-1.5">
@@ -301,7 +301,7 @@ export default function ResumePreview() {
                         <span
                           key={item}
                           data-resume-chip
-                          className="border border-border bg-ink/60 px-2 py-1 font-mono-tech text-[10px] tracking-[0.06em] text-cream-muted opacity-0"
+                          className="border border-border bg-ink/60 px-2 py-1 font-mono-tech text-[11px] tracking-[0.06em] text-cream-muted opacity-0"
                         >
                           {item}
                         </span>
@@ -338,7 +338,7 @@ export default function ResumePreview() {
                       <h3 className="font-heading text-lg font-medium tracking-[-0.03em] text-cream">
                         {job.role}
                       </h3>
-                      <span className="font-mono-tech text-[10px] tracking-[0.14em] text-accent uppercase">
+                      <span className="font-mono-tech text-[11px] tracking-[0.14em] text-accent uppercase">
                         {job.period}
                       </span>
                     </div>
@@ -367,13 +367,13 @@ export default function ResumePreview() {
                     key={project.title}
                     className="group border border-border bg-ink/40 p-4 transition-colors hover:border-accent"
                   >
-                    <p className="font-mono-tech text-[10px] tracking-[0.2em] text-accent/80 uppercase">
+                    <p className="font-mono-tech text-[11px] tracking-[0.2em] text-accent/80 uppercase">
                       {String(i + 1).padStart(2, "0")}
                     </p>
                     <h3 className="mt-2 font-heading text-[15px] font-medium tracking-[-0.02em] text-cream">
                       {project.title}
                     </h3>
-                    <p className="mt-1 font-mono-tech text-[9px] tracking-[0.08em] text-muted uppercase">
+                    <p className="mt-1 font-mono-tech text-[11px] tracking-[0.08em] text-muted uppercase">
                       {project.stack}
                     </p>
                     <p className="mt-3 text-[12px] leading-relaxed text-cream-muted">{project.note}</p>
@@ -385,10 +385,10 @@ export default function ResumePreview() {
         </div>
 
         <footer className="resume-reveal mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-border-strong)] pt-5">
-          <p className="font-mono-tech text-[10px] tracking-[0.18em] text-muted uppercase">
+          <p className="font-mono-tech text-[11px] tracking-[0.18em] text-muted uppercase">
             Intelligence · Engineered
           </p>
-          <p className="font-mono-tech text-[10px] tracking-[0.14em] text-muted uppercase">
+          <p className="font-mono-tech text-[11px] tracking-[0.14em] text-muted uppercase">
             End of file // SPB
           </p>
         </footer>

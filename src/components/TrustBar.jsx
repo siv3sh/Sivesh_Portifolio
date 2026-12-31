@@ -172,7 +172,7 @@ export default function TrustBar() {
               data-trust-side
               className="border border-[var(--color-border-strong)] bg-ink p-6 opacity-0 md:p-8"
             >
-              <p className="font-mono-tech text-[10px] tracking-[0.2em] text-accent uppercase">
+              <p className="font-mono-tech text-[11px] tracking-[0.2em] text-accent uppercase">
                 [Engagement promise]
               </p>
               <p className="mt-4 font-heading text-2xl font-medium tracking-[-0.03em] text-cream md:text-3xl">
@@ -216,13 +216,13 @@ export default function TrustBar() {
                   key={num}
                   className="border border-border bg-ink/80 px-4 py-3"
                 >
-                  <p className="font-mono-tech text-[10px] tracking-[0.16em] text-accent uppercase">
+                  <p className="font-mono-tech text-[11px] tracking-[0.16em] text-accent uppercase">
                     {num}
                   </p>
                   <p className="mt-1 font-heading text-base tracking-[-0.02em] text-cream">
                     {title}
                   </p>
-                  <p className="mt-0.5 font-mono-tech text-[10px] tracking-[0.12em] text-muted uppercase">
+                  <p className="mt-0.5 font-mono-tech text-[11px] tracking-[0.12em] text-muted uppercase">
                     {meta}
                   </p>
                 </div>

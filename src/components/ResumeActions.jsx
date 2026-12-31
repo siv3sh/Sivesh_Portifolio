@@ -74,7 +74,7 @@ export default function ResumeActions({ className = "", variant = "default" }) {
               >
                 Resume · live preview
               </p>
-              <p className="font-mono-tech text-[10px] tracking-[0.14em] text-muted uppercase">
+              <p className="font-mono-tech text-[11px] tracking-[0.14em] text-muted uppercase">
                 Jump sections · download PDF
               </p>
             </div>

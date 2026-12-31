@@ -207,10 +207,10 @@ export default function KineticWall() {
               <div
                 className={`max-w-[12rem] ${i % 2 === 1 ? "text-right" : "text-left"}`}
               >
-                <p className="font-mono-tech text-[9px] tracking-[0.2em] text-accent uppercase">
+                <p className="font-mono-tech text-[11px] tracking-[0.2em] text-accent uppercase">
                   [{note.corner} · {note.label}]
                 </p>
-                <p className="mt-1.5 font-mono-tech text-[10px] leading-relaxed tracking-[0.08em] text-muted uppercase">
+                <p className="mt-1.5 font-mono-tech text-[11px] leading-relaxed tracking-[0.08em] text-muted uppercase">
                   {note.body}
                 </p>
               </div>
@@ -223,7 +223,7 @@ export default function KineticWall() {
       <div className="relative z-10 mx-auto flex min-h-0 w-full max-w-6xl flex-col justify-center py-10 sm:min-h-[50vh] sm:py-16 md:min-h-[70vh] md:py-20">
         <p
           ref={tagRef}
-          className="font-mono-tech text-[10px] tracking-[0.22em] text-accent uppercase opacity-0 sm:text-[11px] sm:tracking-[0.28em]"
+          className="font-mono-tech text-[11px] tracking-[0.22em] text-accent uppercase opacity-0 sm:tracking-[0.28em]"
         >
           [{brand.monogram} · KINETIC SIGNAL]
         </p>

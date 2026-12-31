@@ -1,9 +1,6 @@
 import { useEffect, useRef } from "react";
 import {
   animate,
-  createTimeline,
-  stagger,
-  splitText,
   scrambleText,
   utils,
 } from "animejs";
@@ -67,112 +64,36 @@ function runStatCounters(statNodes) {
 
 export default function Hero() {
   const sectionRef = useRef(null);
-  const nameRef = useRef(null);
   const roleRef = useRef(null);
-  const portraitRef = useRef(null);
   const statsRef = useRef(null);
-  const splitRef = useRef(null);
 
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return undefined;
 
-    const reveals = section.querySelectorAll(".hero-reveal");
+    // Entrances are CSS (index.css), so the hero shows before this script runs.
     const stats = section.querySelectorAll(".hero-stat");
-    const nameEl = nameRef.current;
     const roleEl = roleRef.current;
-    const portrait = portraitRef.current;
 
-    if (prefersReducedMotion()) {
-      animate([...reveals, ...stats, roleEl, portrait].filter(Boolean), {
-        opacity: 1,
-        y: 0,
-        duration: 1,
+    const scramble =
+      roleEl &&
+      !prefersReducedMotion() &&
+      animate(roleEl, {
+        text: scrambleText({
+          chars: "uppercase",
+          from: "left",
+          cursor: false,
+        }),
+        duration: 1100,
+        ease: "outExpo",
       });
-      return undefined;
-    }
-
-    let split = null;
-    if (nameEl) {
-      split = splitText(nameEl, { chars: true, accessible: true });
-      splitRef.current = split;
-      nameEl.style.opacity = "1";
-      animate(split.chars, { opacity: 0, y: 36, rotateX: -60, duration: 1 });
-    }
-
-    const tl = createTimeline({ defaults: { ease: "outExpo" } });
-
-    if (portrait) {
-      tl.add(portrait, {
-        opacity: [0, 1],
-        y: [32, 0],
-        duration: 1000,
-      });
-    }
-
-    tl.add(
-      reveals,
-      {
-        opacity: [0, 1],
-        y: [22, 0],
-        duration: 800,
-        delay: stagger(65),
-      },
-      "-=650"
-    );
-
-    if (split?.chars?.length) {
-      tl.add(
-        split.chars,
-        {
-          opacity: [0, 1],
-          y: [36, 0],
-          rotateX: [-60, 0],
-          duration: 920,
-          delay: stagger(26),
-        },
-        "-=700"
-      );
-    }
-
-    if (roleEl) {
-      tl.add(roleEl, { opacity: [0, 1], duration: 180 }, "-=480");
-      tl.add(
-        roleEl,
-        {
-          text: scrambleText({
-            chars: "uppercase",
-            from: "left",
-            cursor: false,
-          }),
-          duration: 1100,
-          ease: "outExpo",
-        },
-        "<"
-      );
-    }
-
-    if (stats.length) {
-      tl.add(
-        stats,
-        {
-          opacity: [0, 1],
-          y: [14, 0],
-          duration: 650,
-          delay: stagger(55),
-        },
-        "-=300"
-      );
-    }
 
     const stopStats = revealOnScroll(statsRef.current, (_el, reduced) => {
       if (!reduced) runStatCounters(stats);
     });
 
     return () => {
-      tl.pause();
-      tl.cancel?.();
-      split?.revert?.();
+      if (scramble) scramble.revert();
       stopStats();
     };
   }, []);
@@ -195,7 +116,7 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto grid w-full max-w-6xl flex-1 items-center gap-10 px-4 pt-24 pb-8 sm:px-6 sm:pt-28 sm:pb-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-16 lg:pt-32 lg:pb-12">
         <div className="order-1">
-          <div className="hero-reveal flex flex-wrap items-center gap-2 opacity-0 sm:gap-3">
+          <div style={{ "--i": 0 }} className="hero-reveal flex flex-wrap items-center gap-2 sm:gap-3">
             <span className="crosshair shrink-0" aria-hidden="true" />
             <p className="label-mono text-accent">[{brand.monogram}]</p>
             <span className="rule-strong hidden max-w-12 flex-1 sm:block" />
@@ -204,29 +125,33 @@ export default function Hero() {
 
           <h1 className="mt-5 sm:mt-6" style={{ perspective: "800px" }}>
             <span
-              ref={nameRef}
               className="hero-name-split block font-heading text-[clamp(2.5rem,11vw,5.5rem)] leading-[0.9] font-medium tracking-[-0.045em] text-cream"
             >
-              {profile.fullName}
+              <span className="sr-only">{profile.fullName}</span>
+              {[...profile.fullName].map((char, i) => (
+                <span key={i} className="char" style={{ "--i": i }} aria-hidden="true">
+                  {char}
+                </span>
+              ))}
             </span>
             <span
               ref={roleRef}
-              className="mt-3 block font-mono-tech text-[11px] tracking-[0.28em] text-accent uppercase opacity-0 sm:mt-4 sm:text-[12px] sm:tracking-[0.34em]"
+              className="mt-3 block font-mono-tech text-[11px] tracking-[0.28em] text-accent uppercase sm:mt-4 sm:text-[12px] sm:tracking-[0.34em]"
             >
               {profile.role}
             </span>
           </h1>
 
-          <p className="hero-reveal mt-5 max-w-md font-heading text-lg leading-snug font-medium tracking-[-0.025em] text-cream opacity-0 sm:mt-7 sm:text-xl md:text-2xl">
+          <p style={{ "--i": 1 }} className="hero-reveal mt-5 max-w-md font-heading text-lg leading-snug font-medium tracking-[-0.025em] text-cream sm:mt-7 sm:text-xl md:text-2xl">
             {heroCopy.lines[0]}{" "}
             <span className="text-cream-muted">{heroCopy.lines[1]}</span>
           </p>
 
-          <p className="hero-reveal mt-4 max-w-lg text-[15px] leading-relaxed text-cream-muted opacity-0 sm:mt-5 sm:text-base">
+          <p style={{ "--i": 2 }} className="hero-reveal mt-4 max-w-lg text-[15px] leading-relaxed text-cream-muted sm:mt-5 sm:text-base">
             {profile.tagline}
           </p>
 
-          <div className="hero-reveal mt-7 flex flex-col gap-3 opacity-0 sm:mt-9 sm:flex-row sm:items-center">
+          <div style={{ "--i": 3 }} className="hero-reveal mt-7 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:items-center">
             <a href="#contact" className="btn-neon px-6 py-3.5 text-center sm:px-10">
               Book a free discovery call
             </a>
@@ -235,7 +160,7 @@ export default function Hero() {
             </a>
           </div>
 
-          <div className="hero-reveal mt-5 flex flex-wrap items-center gap-x-5 gap-y-3 opacity-0">
+          <div style={{ "--i": 4 }} className="hero-reveal mt-5 flex flex-wrap items-center gap-x-5 gap-y-3">
             <ResumeActions className="!gap-2" />
             <span className="hidden h-4 w-px bg-border sm:block" aria-hidden="true" />
             <div className="flex items-center gap-2">
@@ -260,8 +185,7 @@ export default function Hero() {
 
         <div className="order-2 flex justify-center lg:justify-end">
           <div
-            ref={portraitRef}
-            className="hero-portrait-frame relative mx-auto w-full max-w-[15rem] opacity-0 sm:max-w-xs lg:ml-auto lg:max-w-[26rem]"
+            className="hero-portrait-frame relative mx-auto mb-5 w-full max-w-[15rem] sm:max-w-xs lg:ml-auto lg:max-w-[26rem]"
           >
             <div
               className="pointer-events-none absolute -inset-4 -z-10 bg-[radial-gradient(circle_at_center,color-mix(in_oklab,var(--color-accent)_18%,transparent),transparent_70%)] sm:-inset-6"
@@ -274,13 +198,13 @@ export default function Hero() {
             </div>
 
             <div className="absolute top-0 left-0 z-20 -translate-y-full pb-2 sm:pb-3">
-              <p className="font-mono-tech text-[9px] tracking-[0.16em] text-accent uppercase sm:text-[10px] sm:tracking-[0.2em]">
+              <p className="font-mono-tech text-[11px] tracking-[0.16em] text-accent uppercase sm:tracking-[0.2em]">
                 [{brand.monogram} · PORTRAIT]
               </p>
             </div>
 
             <div className="absolute top-0 right-0 z-20 -translate-y-full pb-2 text-right sm:pb-3">
-              <p className="inline-flex max-w-[9.5rem] items-center gap-1.5 border border-border bg-ink/90 px-2 py-1 font-mono-tech text-[9px] leading-tight tracking-[0.1em] text-muted uppercase backdrop-blur-sm sm:max-w-none sm:gap-2 sm:px-2.5 sm:py-1.5 sm:text-[10px] sm:tracking-[0.14em]">
+              <p className="inline-flex max-w-[9.5rem] items-center gap-1.5 border border-border bg-ink/90 px-2 py-1 font-mono-tech text-[11px] leading-tight tracking-[0.1em] text-muted uppercase backdrop-blur-sm sm:max-w-none sm:gap-2 sm:px-2.5 sm:py-1.5 sm:tracking-[0.14em]">
                 <span className="signal-dot shrink-0" aria-hidden="true" />
                 <span className="truncate sm:whitespace-normal">Open to work</span>
               </p>
@@ -299,13 +223,13 @@ export default function Hero() {
             <div className="scanlines pointer-events-none absolute inset-0 z-[2] opacity-35" aria-hidden="true" />
 
             <div className="absolute right-0 bottom-0 z-20 translate-y-full pt-2 text-right sm:pt-3">
-              <p className="font-mono-tech text-[9px] tracking-[0.14em] text-muted uppercase sm:text-[10px] sm:tracking-[0.16em]">
+              <p className="font-mono-tech text-[11px] tracking-[0.14em] text-muted uppercase sm:tracking-[0.16em]">
                 Remote · Ideaelan
               </p>
               <a
                 href={resume.href}
                 download={resume.fileName}
-                className="mt-1 inline-block font-mono-tech text-[9px] tracking-[0.14em] text-accent uppercase transition-opacity hover:opacity-70 sm:text-[10px] sm:tracking-[0.16em]"
+                className="mt-1 inline-block font-mono-tech text-[11px] tracking-[0.14em] text-accent uppercase transition-opacity hover:opacity-70 sm:tracking-[0.16em]"
               >
                 ↓ Resume PDF
               </a>
@@ -317,10 +241,11 @@ export default function Hero() {
       <div ref={statsRef} className="relative z-10 mx-auto w-full max-w-6xl px-4 pb-6 sm:px-6 sm:pb-8 lg:pb-10">
         <div className="rule-strong" />
         <dl className="grid grid-cols-2 sm:grid-cols-4">
-          {heroStats.map((stat) => (
+          {heroStats.map((stat, i) => (
             <div
               key={stat.label}
-              className="hero-stat border-b border-[var(--color-border-strong)] px-1 py-5 opacity-0 sm:border-b-0 sm:border-r sm:px-6 sm:py-7 sm:first:pl-0 sm:last:border-r-0"
+              style={{ "--i": i }}
+              className="hero-stat border-b border-[var(--color-border-strong)] px-1 py-5 sm:border-b-0 sm:border-r sm:px-6 sm:py-7 sm:first:pl-0 sm:last:border-r-0"
             >
               <dt
                 data-metric={stat.value}
@@ -328,7 +253,7 @@ export default function Hero() {
               >
                 {stat.value}
               </dt>
-              <dd className="mt-2 font-mono-tech text-[9px] leading-snug tracking-[0.1em] text-muted uppercase sm:text-[10px] sm:tracking-[0.12em]">
+              <dd className="mt-2 font-mono-tech text-[11px] leading-snug tracking-[0.1em] text-muted uppercase sm:tracking-[0.12em]">
                 {stat.label}
               </dd>
             </div>
@@ -338,7 +263,8 @@ export default function Hero() {
 
         <a
           href="#trust"
-          className="hero-reveal mt-5 flex items-center justify-center gap-3 opacity-0 font-mono-tech text-[10px] tracking-[0.2em] text-muted uppercase transition-colors hover:text-accent sm:mt-6"
+          style={{ "--i": 5 }}
+          className="hero-reveal mt-5 flex items-center justify-center gap-3 font-mono-tech text-[11px] tracking-[0.2em] text-muted uppercase transition-colors hover:text-accent sm:mt-6"
         >
           <span className="h-6 w-px bg-accent/50 sm:h-8" aria-hidden="true" />
           Scroll · continue

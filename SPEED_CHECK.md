@@ -79,9 +79,10 @@ Blocking time uses software graphics here, so it is not a real-phone figure. INP
 
 ## Waiting for approval
 
-- Build the page as ready HTML, so it shows before JavaScript runs. Free. The start-up animation that stood in the way was removed on 31 December 2026.
+- Done on 31 December 2026: the page is prebuilt as HTML. First paint 1.40 s to 0.79 s and largest paint 1.49 s to 0.80 s in the same test.
+- Done on 31 December 2026: the contact form gives up after 15 seconds and says so.
 - Delete the unused 3D effect files and then `three`, `@react-three/*` and `gsap`. Visitors never download them; this only tidies the project.
-- Raise the 9 and 10 px labels to 11 or 12 px. Free; small visual change.
+- Done on 31 December 2026: labels of 9 and 10 px are now 11 px.
 - Add real-visitor speed monitoring. Possible cost, and a privacy note is needed.
 
 ## Not checked
@@ -93,4 +94,4 @@ Blocking time uses software graphics here, so it is not a real-phone figure. INP
 
 ## Next bottleneck
 
-The page waits for JavaScript before showing anything. Check again after that change, or in three months.
+Nothing large is left. Check again after a redesign, or in three months.

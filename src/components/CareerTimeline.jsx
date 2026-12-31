@@ -1,23 +1,23 @@
 import { resumeDoc } from "../data/resume";
+import { useNow } from "../hooks/useNow";
 import { useScrollReveal } from "../hooks/useScrollReveal";
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 /** "Mar 2025" -> months since year 0; "Present" -> now */
-function toMonths(label) {
+function toMonths(label, now) {
   if (/present/i.test(label)) {
-    const now = new Date();
-    return now.getFullYear() * 12 + now.getMonth();
+    return now.getUTCFullYear() * 12 + now.getUTCMonth();
   }
   const [mon, year] = label.trim().split(/\s+/);
   return Number(year) * 12 + Math.max(0, MONTHS.indexOf(mon));
 }
 
-function parsePeriod(period) {
+function parsePeriod(period, now) {
   const [start, end] = period.split(/\s*[–-]\s*/);
   const ongoing = /present/i.test(end);
   // A finished period runs to the end of its last month
-  return { start: toMonths(start), end: toMonths(end) + (ongoing ? 0 : 1), ongoing };
+  return { start: toMonths(start, now), end: toMonths(end, now) + (ongoing ? 0 : 1), ongoing };
 }
 
 const ROWS = [
@@ -33,15 +33,21 @@ const ROWS = [
     org: x.company,
     period: x.period,
   })),
-]
-  .map((row) => ({ ...row, ...parsePeriod(row.period) }))
-  .sort((a, b) => a.start - b.start);
+];
 
-const AXIS_START = Math.floor(ROWS[0].start / 12) * 12;
-const AXIS_END = (Math.floor(Math.max(...ROWS.map((r) => r.end)) / 12) + 1) * 12;
-const SPAN = AXIS_END - AXIS_START;
-const YEARS = Array.from({ length: SPAN / 12 }, (_, i) => AXIS_START / 12 + i);
-const pct = (m) => `${((m - AXIS_START) / SPAN) * 100}%`;
+function buildTimeline(now) {
+  const rows = ROWS.map((row) => ({ ...row, ...parsePeriod(row.period, now) })).sort(
+    (a, b) => a.start - b.start
+  );
+  const axisStart = Math.floor(rows[0].start / 12) * 12;
+  const axisEnd = (Math.floor(Math.max(...rows.map((r) => r.end)) / 12) + 1) * 12;
+  const span = axisEnd - axisStart;
+  return {
+    rows,
+    years: Array.from({ length: span / 12 }, (_, i) => axisStart / 12 + i),
+    pct: (m) => `${((m - axisStart) / span) * 100}%`,
+  };
+}
 
 /**
  * Career at a glance — study and work on one shared time axis.
@@ -49,6 +55,7 @@ const pct = (m) => `${((m - AXIS_START) / SPAN) * 100}%`;
  */
 export default function CareerTimeline() {
   const { ref, visible } = useScrollReveal(0.15);
+  const { rows, years, pct } = buildTimeline(useNow());
 
   return (
     <figure ref={ref} className="mt-10 border-t border-border pt-8">
@@ -56,7 +63,7 @@ export default function CareerTimeline() {
         <figcaption className="font-mono-tech text-[11px] tracking-[0.2em] text-accent uppercase">
           [Path at a glance]
         </figcaption>
-        <div className="flex items-center gap-4 font-mono-tech text-[10px] tracking-[0.14em] text-muted uppercase">
+        <div className="flex items-center gap-4 font-mono-tech text-[11px] tracking-[0.14em] text-muted uppercase">
           <span className="flex items-center gap-2">
             <span className="h-2 w-4 bg-[var(--color-border-strong)]" aria-hidden="true" /> Study
           </span>
@@ -69,7 +76,7 @@ export default function CareerTimeline() {
       <div className="relative mt-6">
         {/* Year gridlines */}
         <div className="pointer-events-none absolute inset-0" aria-hidden="true">
-          {YEARS.map((y) => (
+          {years.map((y) => (
             <span
               key={y}
               className="absolute top-0 bottom-6 w-px bg-border"
@@ -79,13 +86,13 @@ export default function CareerTimeline() {
         </div>
 
         <ol className="relative space-y-4">
-          {ROWS.map((row, i) => (
+          {rows.map((row, i) => (
             <li key={`${row.title}-${row.org}`}>
               <p className="text-sm leading-snug text-cream">
                 <span className="font-medium">{row.title}</span>
                 <span className="text-cream-muted"> · {row.org}</span>
               </p>
-              <p className="mt-0.5 font-mono-tech text-[10px] tracking-[0.12em] text-muted uppercase">
+              <p className="mt-0.5 font-mono-tech text-[11px] tracking-[0.12em] text-muted uppercase">
                 {row.period}
               </p>
               <div className="relative mt-2 h-2.5" aria-hidden="true">
@@ -115,10 +122,10 @@ export default function CareerTimeline() {
 
         {/* Year labels */}
         <div className="relative mt-3 h-4" aria-hidden="true">
-          {YEARS.map((y) => (
+          {years.map((y) => (
             <span
               key={y}
-              className="absolute -translate-x-1/2 font-mono-tech text-[10px] tracking-[0.08em] text-muted first:translate-x-0"
+              className="absolute -translate-x-1/2 font-mono-tech text-[11px] tracking-[0.08em] text-muted first:translate-x-0"
               style={{ left: pct(y * 12) }}
             >
               {y}

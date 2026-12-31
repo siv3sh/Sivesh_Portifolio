@@ -19,7 +19,7 @@ export default function ProjectDiagram({ type = "rag", className = "" }) {
       <div className="scanlines absolute inset-0 opacity-20" />
       <div className="relative z-[1] flex h-full min-h-[220px] flex-col p-4 md:min-h-[280px] md:p-5">
         <div className="mb-3 flex items-center justify-between">
-          <span className="font-mono-tech text-[9px] tracking-[0.18em] text-[#6b8ff8] uppercase">
+          <span className="font-mono-tech text-[11px] tracking-[0.18em] text-[#6b8ff8] uppercase">
             System map
           </span>
           <span className="flex gap-1">

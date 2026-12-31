@@ -16,13 +16,13 @@ function StackTags({ stack, limit }) {
       {shown.map((tag) => (
         <span
           key={tag}
-          className="border border-border px-2.5 py-1 font-mono-tech text-[10px] tracking-[0.12em] text-muted uppercase"
+          className="border border-border px-2.5 py-1 font-mono-tech text-[11px] tracking-[0.12em] text-muted uppercase"
         >
           {tag}
         </span>
       ))}
       {more > 0 && (
-        <span className="border border-border px-2.5 py-1 font-mono-tech text-[10px] tracking-[0.12em] text-accent uppercase">
+        <span className="border border-border px-2.5 py-1 font-mono-tech text-[11px] tracking-[0.12em] text-accent uppercase">
           +{more}
         </span>
       )}
@@ -54,7 +54,7 @@ function FeaturedCase({ project, index }) {
             <span className="font-mono-tech text-[11px] tracking-[0.18em] text-accent uppercase">
               Case {String(index + 1).padStart(2, "0")} · Featured
             </span>
-            <span className="font-mono-tech text-[10px] tracking-[0.14em] text-muted uppercase">
+            <span className="font-mono-tech text-[11px] tracking-[0.14em] text-muted uppercase">
               {project.focus}
             </span>
           </div>
@@ -69,7 +69,7 @@ function FeaturedCase({ project, index }) {
 
           <div className="mt-8 grid flex-1 gap-6 sm:grid-cols-2">
             <div>
-              <p className="font-mono-tech text-[10px] tracking-[0.18em] text-accent uppercase">
+              <p className="font-mono-tech text-[11px] tracking-[0.18em] text-accent uppercase">
                 [Challenge]
               </p>
               <p className="mt-2 text-sm leading-relaxed text-cream-muted md:text-base">
@@ -77,7 +77,7 @@ function FeaturedCase({ project, index }) {
               </p>
             </div>
             <div>
-              <p className="font-mono-tech text-[10px] tracking-[0.18em] text-accent uppercase">
+              <p className="font-mono-tech text-[11px] tracking-[0.18em] text-accent uppercase">
                 [What shipped]
               </p>
               <p className="mt-2 text-sm leading-relaxed text-cream-muted md:text-base">
@@ -127,10 +127,10 @@ function CaseCard({ project, index }) {
 
       <div className="flex flex-1 flex-col p-5 md:p-6">
         <div className="flex items-start justify-between gap-3">
-          <span className="font-mono-tech text-[10px] tracking-[0.16em] text-accent uppercase">
+          <span className="shrink-0 font-mono-tech text-[11px] tracking-[0.16em] text-accent uppercase">
             Case {String(index + 1).padStart(2, "0")}
           </span>
-          <span className="text-right font-mono-tech text-[10px] tracking-[0.12em] text-muted uppercase">
+          <span className="text-right font-mono-tech text-[11px] tracking-[0.12em] text-muted uppercase">
             {project.focus}
           </span>
         </div>
@@ -152,7 +152,7 @@ function CaseCard({ project, index }) {
             <p className="font-heading text-2xl font-medium tracking-[-0.03em] text-cream">
               {project.impact}
             </p>
-            <p className="mt-0.5 font-mono-tech text-[9px] tracking-[0.12em] text-muted uppercase">
+            <p className="mt-0.5 font-mono-tech text-[11px] tracking-[0.12em] text-muted uppercase">
               {project.impactLabel}
             </p>
           </div>
@@ -244,7 +244,7 @@ export default function Projects() {
                   type="button"
                   onClick={() => setFilter(label)}
                   aria-pressed={active}
-                  className={`shrink-0 border px-3 py-2 font-mono-tech text-[10px] tracking-[0.16em] uppercase transition-colors ${
+                  className={`shrink-0 border px-3 py-2 font-mono-tech text-[11px] tracking-[0.16em] uppercase transition-colors ${
                     active
                       ? "border-accent bg-accent text-[#f7f8fa]"
                       : "border-border text-muted hover:border-accent hover:text-accent"
@@ -256,7 +256,7 @@ export default function Projects() {
             })}
           </div>
 
-          <p className="font-mono-tech text-[10px] tracking-[0.16em] text-muted uppercase">
+          <p className="font-mono-tech text-[11px] tracking-[0.16em] text-muted uppercase">
             {filtered.length} case{filtered.length === 1 ? "" : "s"} · map · ship · impact
           </p>
         </div>
@@ -276,7 +276,7 @@ export default function Projects() {
 
               {cards.length > 0 && (
                 <div className="mt-8">
-                  <p className="mb-4 font-mono-tech text-[10px] tracking-[0.18em] text-muted uppercase">
+                  <p className="mb-4 font-mono-tech text-[11px] tracking-[0.18em] text-muted uppercase">
                     [More cases]
                   </p>
                   <div className="grid gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3">
