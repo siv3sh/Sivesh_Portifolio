@@ -123,17 +123,21 @@ export default function Hero() {
             <p className="label-mono bracket w-full sm:w-auto">{brand.line}</p>
           </div>
 
-          <h1 className="mt-5 sm:mt-6" style={{ perspective: "800px" }}>
+          {/* The label keeps screen readers from spelling out the animated letters */}
+          <h1
+            className="mt-5 sm:mt-6"
+            style={{ perspective: "800px" }}
+            aria-label={`${profile.fullName}, ${profile.role}`}
+          >
             <span
               className="hero-name-split block font-heading text-[clamp(2.5rem,11vw,5.5rem)] leading-[0.9] font-medium tracking-[-0.045em] text-cream"
             >
-              <span className="sr-only">{profile.fullName}</span>
               {[...profile.fullName].map((char, i) => (
-                <span key={i} className="char" style={{ "--i": i }} aria-hidden="true">
+                <span key={i} className="char" style={{ "--i": i }}>
                   {char}
                 </span>
               ))}
-            </span>
+            </span>{" "}
             <span
               ref={roleRef}
               className="mt-3 block font-mono-tech text-[11px] tracking-[0.28em] text-accent uppercase sm:mt-4 sm:text-[12px] sm:tracking-[0.34em]"
