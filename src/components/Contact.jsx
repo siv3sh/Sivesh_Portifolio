@@ -6,7 +6,7 @@ import { copyText, useToast } from "./Toast";
 
 const CONTACT_EMAIL = "hello@sivesh-pb.com";
 // From web3forms.com, created for the email above. Web3Forms keys are meant to be public.
-const WEB3FORMS_KEY = "";
+const WEB3FORMS_KEY = "d4e7fb20-c35e-4c4f-916b-f0a63be4251c";
 
 const SEND_TIMEOUT_MS = 15000;
 
