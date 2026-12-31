@@ -96,14 +96,16 @@ function FeaturedCase({ project, index }) {
           </ul>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <a
-              href={project.live || project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-neon px-5 py-2.5"
-            >
-              {project.live ? "View live" : "View source"}
-            </a>
+            {(project.live || project.github) && (
+              <a
+                href={project.live || project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-neon px-5 py-2.5"
+              >
+                {project.live ? "View live" : "View source"}
+              </a>
+            )}
             <a
               href="#contact"
               className="font-mono-tech text-[11px] tracking-[0.16em] text-muted uppercase transition-colors hover:text-accent"
@@ -166,14 +168,16 @@ function CaseCard({ project, index }) {
                 Read case <span aria-hidden="true">→</span>
               </a>
             )}
-            <a
-              href={project.live || project.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-mono-tech text-[11px] tracking-[0.14em] text-accent uppercase transition-[gap] hover:gap-2 inline-flex items-center gap-1"
-            >
-              {project.live ? "Live" : "Source"} <span aria-hidden="true">→</span>
-            </a>
+            {(project.live || project.github) && (
+              <a
+                href={project.live || project.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono-tech text-[11px] tracking-[0.14em] text-accent uppercase transition-[gap] hover:gap-2 inline-flex items-center gap-1"
+              >
+                {project.live ? "Live" : "Source"} <span aria-hidden="true">→</span>
+              </a>
+            )}
           </div>
         </div>
       </div>
