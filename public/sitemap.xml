@@ -6,4 +6,12 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
+  <url>
+    <loc>https://sivesh-pb.com/work/leadscore</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://sivesh-pb.com/work/tally</loc>
+    <lastmod>2026-12-31</lastmod>
+  </url>
 </urlset>

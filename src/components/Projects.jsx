@@ -156,14 +156,25 @@ function CaseCard({ project, index }) {
               {project.impactLabel}
             </p>
           </div>
-          <a
-            href={project.live || project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-mono-tech text-[11px] tracking-[0.14em] text-accent uppercase transition-[gap] hover:gap-2 inline-flex items-center gap-1"
-          >
-            {project.live ? "Live" : "Source"} <span aria-hidden="true">→</span>
-          </a>
+          <div className="flex flex-col items-end gap-3">
+            {project.caseStudy && (
+              <a
+                href={project.caseStudy}
+                aria-label={`Read the ${project.title} case study`}
+                className="font-mono-tech text-[11px] tracking-[0.14em] text-accent uppercase transition-[gap] hover:gap-2 inline-flex items-center gap-1"
+              >
+                Read case <span aria-hidden="true">→</span>
+              </a>
+            )}
+            <a
+              href={project.live || project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-mono-tech text-[11px] tracking-[0.14em] text-accent uppercase transition-[gap] hover:gap-2 inline-flex items-center gap-1"
+            >
+              {project.live ? "Live" : "Source"} <span aria-hidden="true">→</span>
+            </a>
+          </div>
         </div>
       </div>
     </article>

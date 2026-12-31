@@ -58,7 +58,7 @@ export const resumeDoc = {
     },
     {
       title: "LeadScore",
-      stack: "TypeScript · React · Supabase · Razorpay",
+      stack: "TypeScript · React · MongoDB · Razorpay",
       blurb:
         "Live web app that ranks a business's sales leads by likelihood to convert, using a logistic regression model written from scratch in TypeScript and checked with cross-validated AUC.",
     },

@@ -237,7 +237,7 @@ export const projects = [
     featured: false,
   },
   {
-    title: "Money Track",
+    title: "Tally (Money Track)",
     focus: "LangGraph · Full-stack",
     diagram: "ledger",
     stack: ["Python", "FastAPI", "LangGraph", "PostgreSQL", "React", "Docker"],
@@ -253,13 +253,14 @@ export const projects = [
     impact: "7",
     impactLabel: "Indian banks covered",
     live: "https://tally.nuential.com",
+    caseStudy: "/work/tally",
     featured: false,
   },
   {
     title: "LeadScore",
     focus: "Machine learning · Full-stack",
     diagram: "scoring",
-    stack: ["TypeScript", "React", "Supabase", "Razorpay"],
+    stack: ["TypeScript", "React", "MongoDB", "Razorpay"],
     problem:
       "Ranking a business's sales leads by how likely each one is to convert.",
     description:
@@ -272,6 +273,7 @@ export const projects = [
     impact: "3",
     impactLabel: "Ways to bring in leads",
     live: "https://leadscore.nuential.com",
+    caseStudy: "/work/leadscore",
     featured: false,
   },
 ];
