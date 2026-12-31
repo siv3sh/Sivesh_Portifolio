@@ -10,6 +10,21 @@ const WEB3FORMS_KEY = "d4e7fb20-c35e-4c4f-916b-f0a63be4251c";
 
 const SEND_TIMEOUT_MS = 15000;
 
+/** Sends the message through our own function (api/contact.js). False if it did not go out. */
+async function sendFromSite(data) {
+  try {
+    const res = await fetch("/api/contact", {
+      method: "POST",
+      signal: AbortSignal.timeout(8000),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    return res.ok && (await res.json()).success === true;
+  } catch {
+    return false;
+  }
+}
+
 const inputClass =
   "w-full border border-border bg-ink px-4 py-3 text-base text-cream transition-colors placeholder:text-muted focus:border-accent disabled:opacity-60";
 
@@ -79,6 +94,12 @@ export default function Contact() {
     setStatus("sending");
     setErrorMsg("");
 
+    if (await sendFromSite({ name, email, message })) {
+      setStatus("success");
+      return;
+    }
+
+    // Backup: Web3Forms
     const controller = new AbortController();
     const timer = window.setTimeout(() => controller.abort(), SEND_TIMEOUT_MS);
 
