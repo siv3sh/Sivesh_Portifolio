@@ -233,7 +233,6 @@ export const projects = [
     ],
     impact: "92%",
     impactLabel: "Retrieval accuracy",
-    github: "https://github.com/siv3sh/Christ-Career---Placements",
     featured: false,
   },
   {
