@@ -173,7 +173,7 @@ export default function CommandPalette() {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="border-b border-border px-4 py-3">
-              <p className="mb-2 font-mono-tech text-[10px] tracking-[0.18em] text-accent uppercase">
+              <p className="mb-2 font-mono-tech text-[11px] tracking-[0.18em] text-accent uppercase">
                 [{profile.firstName} · command]
               </p>
               <input
@@ -220,7 +220,7 @@ export default function CommandPalette() {
                     }`}
                   >
                     <span className="font-heading text-base tracking-[-0.02em]">{item.label}</span>
-                    <span className="font-mono-tech text-[10px] tracking-[0.12em] text-muted uppercase">
+                    <span className="font-mono-tech text-[11px] tracking-[0.12em] text-muted uppercase">
                       {item.hint}
                     </span>
                   </button>
@@ -228,7 +228,7 @@ export default function CommandPalette() {
               ))}
             </ul>
 
-            <div className="flex items-center justify-between border-t border-border px-4 py-2 font-mono-tech text-[10px] tracking-[0.12em] text-muted uppercase">
+            <div className="flex items-center justify-between border-t border-border px-4 py-2 font-mono-tech text-[11px] tracking-[0.12em] text-muted uppercase">
               <span>↑↓ Navigate · ↵ Run · Esc Close</span>
             </div>
           </div>

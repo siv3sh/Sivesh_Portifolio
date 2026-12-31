@@ -7,6 +7,8 @@ import { copyText, useToast } from "./Toast";
 const CONTACT_EMAIL = "hello@sivesh-pb.com";
 const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
 
+const SEND_TIMEOUT_MS = 15000;
+
 const inputClass =
   "w-full border border-border bg-ink px-4 py-3 text-base text-cream transition-colors placeholder:text-muted focus:border-accent disabled:opacity-60";
 
@@ -76,9 +78,13 @@ export default function Contact() {
     setStatus("sending");
     setErrorMsg("");
 
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), SEND_TIMEOUT_MS);
+
     try {
       const res = await fetch(FORMSUBMIT_ENDPOINT, {
         method: "POST",
+        signal: controller.signal,
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
@@ -103,10 +109,14 @@ export default function Contact() {
     } catch (err) {
       setStatus("error");
       setErrorMsg(
-        err instanceof Error && err.message
-          ? err.message
-          : "Something went wrong. Please email me directly."
+        controller.signal.aborted
+          ? "This is taking too long, so your message may not have arrived. Try again, or email me:"
+          : err instanceof TypeError
+            ? "Could not reach the mail service. Check your connection and try again, or email me:"
+            : err.message
       );
+    } finally {
+      window.clearTimeout(timer);
     }
   };
 
@@ -131,7 +141,7 @@ export default function Contact() {
                     {item.icon}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="font-mono-tech text-[10px] tracking-widest text-muted uppercase">
+                    <p className="font-mono-tech text-[11px] tracking-widest text-muted uppercase">
                       {item.label}
                     </p>
                     <a
@@ -144,7 +154,7 @@ export default function Contact() {
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="shrink-0 border border-border px-2.5 py-1.5 font-mono-tech text-[10px] tracking-[0.14em] text-muted uppercase transition-colors hover:border-accent hover:text-accent"
+                    className="shrink-0 border border-border px-2.5 py-1.5 font-mono-tech text-[11px] tracking-[0.14em] text-muted uppercase transition-colors hover:border-accent hover:text-accent"
                   >
                     Copy
                   </button>
@@ -161,7 +171,7 @@ export default function Contact() {
                     {item.icon}
                   </span>
                   <div className="min-w-0">
-                    <p className="font-mono-tech text-[10px] tracking-widest text-muted uppercase">
+                    <p className="font-mono-tech text-[11px] tracking-widest text-muted uppercase">
                       {item.label}
                     </p>
                     <p className="mt-0.5 truncate text-sm text-cream transition-colors group-hover:text-accent">
@@ -215,7 +225,7 @@ export default function Contact() {
                     <div className="mb-5">
                       <label
                         htmlFor="name"
-                        className="mb-2 block font-mono-tech text-[10px] tracking-widest text-muted uppercase"
+                        className="mb-2 block font-mono-tech text-[11px] tracking-widest text-muted uppercase"
                       >
                         Your name
                       </label>
@@ -233,7 +243,7 @@ export default function Contact() {
                     <div className="mb-5">
                       <label
                         htmlFor="email"
-                        className="mb-2 block font-mono-tech text-[10px] tracking-widest text-muted uppercase"
+                        className="mb-2 block font-mono-tech text-[11px] tracking-widest text-muted uppercase"
                       >
                         Work email
                       </label>
@@ -251,7 +261,7 @@ export default function Contact() {
                     <div className="mb-6">
                       <label
                         htmlFor="message"
-                        className="mb-2 block font-mono-tech text-[10px] tracking-widest text-muted uppercase"
+                        className="mb-2 block font-mono-tech text-[11px] tracking-widest text-muted uppercase"
                       >
                         Project details
                       </label>

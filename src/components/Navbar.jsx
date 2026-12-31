@@ -76,14 +76,14 @@ export default function Navbar() {
           className="group flex min-w-0 items-center gap-2.5 sm:gap-3"
           aria-label={`${profile.fullName} — back to top`}
         >
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-[var(--color-border-strong)] font-mono-tech text-[10px] tracking-[0.12em] text-accent">
+          <span className="flex h-9 w-9 shrink-0 items-center justify-center border border-[var(--color-border-strong)] font-mono-tech text-[11px] tracking-[0.12em] text-accent">
             {brand.monogram}
           </span>
           <span className="min-w-0 leading-none">
             <span className="block truncate font-heading text-base font-medium tracking-[-0.03em] text-cream sm:text-lg">
               {brand.fullName}
             </span>
-            <span className="mt-0.5 hidden font-mono-tech text-[9px] tracking-[0.16em] text-muted uppercase sm:block">
+            <span className="mt-0.5 hidden font-mono-tech text-[11px] tracking-[0.16em] text-muted uppercase sm:block">
               {brand.descriptor}
             </span>
           </span>
@@ -112,7 +112,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event("open-command-palette"))}
-            className="inline-flex items-center gap-1.5 border border-border px-2.5 py-1.5 font-mono-tech text-[10px] tracking-[0.14em] text-muted uppercase transition-colors hover:border-accent hover:text-accent"
+            className="inline-flex items-center gap-1.5 border border-border px-2.5 py-1.5 font-mono-tech text-[11px] tracking-[0.14em] text-muted uppercase transition-colors hover:border-accent hover:text-accent"
             aria-label="Open command palette"
             title="Command palette"
           >

@@ -19,7 +19,7 @@ function FaqItem({ item, index, open, onToggle }) {
         className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-accent/[0.04]"
       >
         <span className="flex items-start gap-3">
-          <span className="mt-1 font-mono-tech text-[10px] tracking-[0.16em] text-accent uppercase">
+          <span className="mt-1 font-mono-tech text-[11px] tracking-[0.16em] text-accent uppercase">
             {String(index + 1).padStart(2, "0")}
           </span>
           <span className="font-heading text-lg font-medium tracking-[-0.02em] text-cream">

@@ -48,7 +48,7 @@ function SkillCard({ category, index }) {
                   {category.icon}
                 </span>
                 <div>
-                  <span className="font-mono-tech text-[10px] tracking-widest text-muted uppercase">
+                  <span className="font-mono-tech text-[11px] tracking-widest text-muted uppercase">
                     Layer {String(index + 1).padStart(2, "0")}
                   </span>
                   <h3 className="font-heading text-lg font-bold text-cream md:text-xl">

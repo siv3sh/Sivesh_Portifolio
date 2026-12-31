@@ -212,12 +212,12 @@ export default function About() {
                     loading="lazy"
                     decoding="async"
                   />
-                  <p className="mt-3 text-center font-mono-tech text-[10px] tracking-[0.2em] text-accent uppercase">
+                  <p className="mt-3 text-center font-mono-tech text-[11px] tracking-[0.2em] text-accent uppercase">
                     [{brand.monogram} · IDENTITY]
                   </p>
                 </div>
 
-                <p className="font-mono-tech text-[10px] tracking-[0.2em] text-muted uppercase">
+                <p className="font-mono-tech text-[11px] tracking-[0.2em] text-muted uppercase">
                   Profile
                 </p>
                 <h3
@@ -246,7 +246,7 @@ export default function About() {
                       data-about-fact
                       className="flex items-baseline justify-between gap-4 text-sm opacity-0"
                     >
-                      <span className="font-mono-tech text-[10px] tracking-[0.14em] text-muted uppercase">
+                      <span className="font-mono-tech text-[11px] tracking-[0.14em] text-muted uppercase">
                         {k}
                       </span>
                       {href ? (
@@ -270,7 +270,7 @@ export default function About() {
                     <span
                       key={tag}
                       data-about-trait
-                      className="border border-border px-2.5 py-1 font-mono-tech text-[10px] tracking-[0.14em] text-muted uppercase opacity-0"
+                      className="border border-border px-2.5 py-1 font-mono-tech text-[11px] tracking-[0.14em] text-muted uppercase opacity-0"
                     >
                       {tag}
                     </span>
@@ -305,7 +305,7 @@ export default function About() {
                   className="about-highlight group flex gap-4 border border-border bg-surface-raised/50 p-4 opacity-0 transition-colors hover:border-accent"
                 >
                   <span
-                    className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border border-accent/40 font-mono-tech text-[10px] text-accent"
+                    className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center border border-accent/40 font-mono-tech text-[11px] text-accent"
                     aria-hidden="true"
                   >
                     ✓
