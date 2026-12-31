@@ -20,6 +20,7 @@ export default function Navbar() {
     const onScroll = () => {
       const next = window.scrollY > 24;
       setScrolled((prev) => (prev === next ? prev : next));
+      if (!next) setActive("");
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();

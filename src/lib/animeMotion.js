@@ -63,3 +63,34 @@ export function revealOnScroll(target, animationFactory) {
   io.observe(el);
   return () => io.disconnect();
 }
+
+/**
+ * Hide targets, then rise them in once `trigger` scrolls into view.
+ * Does nothing under reduced motion, so content is never left hidden.
+ * @returns {() => void} cleanup
+ */
+export function riseOnScroll(trigger, targets, { y = 20, duration = 750, staggerMs = 0 } = {}) {
+  if (!trigger || prefersReducedMotion()) return () => {};
+
+  const items = targets instanceof Element ? [targets] : [...targets];
+  items.forEach((el) => {
+    el.style.opacity = "0";
+  });
+
+  const stop = revealOnScroll(trigger, () => {
+    animate(items, {
+      opacity: [0, 1],
+      y: [y, 0],
+      ease: "out(3)",
+      duration,
+      delay: stagger(staggerMs),
+    });
+  });
+
+  return () => {
+    stop();
+    items.forEach((el) => {
+      el.style.opacity = "";
+    });
+  };
+}

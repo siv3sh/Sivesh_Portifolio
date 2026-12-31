@@ -189,13 +189,13 @@ export default function TrustBar() {
                 ))}
               </ul>
 
-              <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <a href="#contact" className="btn-neon px-5 py-3 text-center">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <a href="#contact" className="btn-neon px-5 py-3 text-center whitespace-nowrap sm:flex-1">
                   Book a free discovery call
                 </a>
                 <a
                   href="#about"
-                  className="border border-[var(--color-border-strong)] px-5 py-3 text-center font-mono-tech text-[11px] tracking-[0.16em] text-cream uppercase transition-colors hover:border-accent hover:text-accent"
+                  className="border border-[var(--color-border-strong)] px-5 py-3 text-center font-mono-tech text-[11px] tracking-[0.16em] whitespace-nowrap text-cream uppercase sm:flex-1 transition-colors hover:border-accent hover:text-accent"
                 >
                   Meet {profile.firstName}
                 </a>

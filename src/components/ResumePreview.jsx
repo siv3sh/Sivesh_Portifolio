@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { animate, createTimeline, scrambleText, stagger } from "animejs";
 import { resumeDoc } from "../data/resume";
 import { prefersReducedMotion } from "../lib/animeMotion";
+import Portrait from "./Portrait";
 import { copyText, useToast } from "./Toast";
 
 const TOC = [
@@ -216,8 +217,8 @@ export default function ResumePreview() {
           <div className="flex flex-col items-start gap-2 md:items-end">
             <div className="relative">
               <div className="absolute -inset-2 border border-border" aria-hidden="true" />
-              <img
-                src="/sivesh-portrait.png?v=9"
+              <Portrait
+                sizes="160px"
                 alt=""
                 className="relative h-24 w-20 bg-ink object-cover object-top sm:h-28 sm:w-24"
               />

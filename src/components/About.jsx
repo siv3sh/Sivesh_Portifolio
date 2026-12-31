@@ -6,6 +6,7 @@ import {
   splitText,
   stagger,
 } from "animejs";
+import Portrait from "./Portrait";
 import SectionHeading from "./SectionHeading";
 import SignalFrame from "./effects/SignalFrame";
 import CareerTimeline from "./CareerTimeline";
@@ -202,12 +203,12 @@ export default function About() {
                   <div className="pointer-events-none absolute top-2 right-2 h-3 w-3 border-t border-r border-accent" aria-hidden="true" />
                   <div className="pointer-events-none absolute bottom-2 left-2 h-3 w-3 border-b border-l border-accent" aria-hidden="true" />
                   <div className="pointer-events-none absolute right-2 bottom-2 h-3 w-3 border-b border-r border-accent" aria-hidden="true" />
-                  <img
-                    src="/sivesh-portrait.png?v=9"
+                  <Portrait
+                    sizes="256px"
                     alt={`${profile.fullName} — ${profile.role}`}
                     className="mx-auto block w-full max-w-[16rem] object-contain object-top"
-                    width={320}
-                    height={400}
+                    width={682}
+                    height={1024}
                     loading="lazy"
                     decoding="async"
                   />

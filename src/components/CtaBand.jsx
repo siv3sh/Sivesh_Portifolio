@@ -22,7 +22,7 @@ export default function CtaBand() {
                 <div className="relative z-10">
                   <div className="mb-6 flex items-center justify-center gap-3">
                     <BrandMark size="sm" />
-                    <span className="font-mono-tech text-[10px] tracking-[0.28em] text-accent-2/80 uppercase">
+                    <span className="font-mono-tech text-[10px] tracking-[0.28em] text-accent-2 uppercase">
                       {brand.line}
                     </span>
                   </div>

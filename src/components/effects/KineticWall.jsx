@@ -33,6 +33,7 @@ export default function KineticWall() {
   const meterRef = useRef(null);
   const tagRef = useRef(null);
   const quadRefs = useRef([]);
+  const loopsRef = useRef([]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -129,7 +130,7 @@ export default function KineticWall() {
 
       splits.forEach((split, i) => {
         if (!split?.chars?.length) return;
-        animate(split.chars, {
+        loopsRef.current.push(animate(split.chars, {
           y: [
             { to: -6, ease: "inOutSine", duration: 1000 },
             { to: 6, ease: "inOutSine", duration: 1000 },
@@ -137,11 +138,11 @@ export default function KineticWall() {
           ],
           delay: stagger(36, { start: 1400 + i * 160 }),
           loop: true,
-        });
+        }));
       });
 
       if (tagRef.current) {
-        animate(tagRef.current, {
+        loopsRef.current.push(animate(tagRef.current, {
           text: scrambleText({
             chars: "uppercase",
             from: "left",
@@ -152,13 +153,24 @@ export default function KineticWall() {
           delay: 600,
           loop: true,
           loopDelay: 3200,
-        });
+        }));
       }
     });
   }, []);
 
+  // The endless loops cost main-thread time, so they rest while the wall is off screen.
   useEffect(() => {
+    const io = new IntersectionObserver(([entry]) => {
+      loopsRef.current.forEach((loop) => (entry.isIntersecting ? loop.resume() : loop.pause()));
+    });
+    io.observe(rootRef.current);
+    return () => io.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const loops = loopsRef.current;
     return () => {
+      loops.forEach((loop) => loop.pause());
       splitsRef.current.forEach((s) => s?.revert?.());
     };
   }, []);
