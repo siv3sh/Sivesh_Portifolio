@@ -101,8 +101,9 @@ export default function Contact() {
       });
 
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        throw new Error(data.message || "Could not send message.");
+      // FormSubmit can answer 200 with success "false", for example before the address is confirmed.
+      if (!res.ok || String(data.success) !== "true") {
+        throw new Error("Not accepted");
       }
 
       setStatus("success");
@@ -113,7 +114,7 @@ export default function Contact() {
           ? "This is taking too long, so your message may not have arrived. Try again, or email me:"
           : err instanceof TypeError
             ? "Could not reach the mail service. Check your connection and try again, or email me:"
-            : err.message
+            : "Your message could not be sent. Try again, or email me:"
       );
     } finally {
       window.clearTimeout(timer);
