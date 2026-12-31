@@ -1,15 +1,14 @@
 import { useState, useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SectionHeading from "./SectionHeading";
 import { contactAssurances, profile } from "../data/content";
+import { riseOnScroll } from "../lib/animeMotion";
 import { copyText, useToast } from "./Toast";
 
 const CONTACT_EMAIL = "hello@sivesh-pb.com";
 const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
 
 const inputClass =
-  "w-full border border-border bg-ink px-4 py-3 text-sm text-cream outline-none transition-colors placeholder:text-muted/70 focus:border-accent disabled:opacity-60";
+  "w-full border border-border bg-ink px-4 py-3 text-base text-cream transition-colors placeholder:text-muted focus:border-accent disabled:opacity-60";
 
 const contactInfo = [
   {
@@ -52,38 +51,17 @@ export default function Contact() {
   useEffect(() => {
     const section = sectionRef.current;
     if (!section) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const ctx = gsap.context(() => {
-      gsap.from(".contact-channel", {
+    const stops = [
+      riseOnScroll(section, section.querySelectorAll(".contact-channel"), {
         y: 18,
-        opacity: 0,
-        stagger: 0.08,
-        duration: 0.7,
-        ease: "power3.out",
-        scrollTrigger: {
-          trigger: section,
-          start: "top 78%",
-          toggleActions: "play none none none",
-        },
-      });
+        duration: 700,
+        staggerMs: 80,
+      }),
+      riseOnScroll(formRef.current, formRef.current, { y: 22, duration: 800 }),
+    ];
 
-      if (formRef.current) {
-        gsap.from(formRef.current, {
-          y: 22,
-          opacity: 0,
-          duration: 0.8,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: formRef.current,
-            start: "top 88%",
-            toggleActions: "play none none none",
-          },
-        });
-      }
-    }, section);
-
-    return () => ctx.revert();
+    return () => stops.forEach((stop) => stop());
   }, []);
 
   const handleSubmit = async (e) => {
@@ -142,14 +120,14 @@ export default function Contact() {
         />
 
         <div className="grid gap-8 lg:grid-cols-5 lg:gap-12">
-          <div className="space-y-4 lg:col-span-2">
+          <div className="min-w-0 space-y-4 lg:col-span-2">
             {contactInfo.map((item) =>
               item.label === "Email" ? (
                 <div
                   key={item.label}
                   className="contact-channel glass interactive-card flex items-center gap-4 border border-border p-5 hover:border-accent"
                 >
-                  <span className="flex h-10 w-10 items-center justify-center border border-accent/30 bg-accent/10 text-accent">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-accent/30 bg-accent/10 text-accent">
                     {item.icon}
                   </span>
                   <div className="min-w-0 flex-1">
@@ -179,14 +157,14 @@ export default function Contact() {
                   rel="noopener noreferrer"
                   className="contact-channel glass interactive-card group flex items-center gap-4 border border-border p-5 hover:border-accent"
                 >
-                  <span className="flex h-10 w-10 items-center justify-center border border-accent/30 bg-accent/10 text-accent">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center border border-accent/30 bg-accent/10 text-accent">
                     {item.icon}
                   </span>
-                  <div>
+                  <div className="min-w-0">
                     <p className="font-mono-tech text-[10px] tracking-widest text-muted uppercase">
                       {item.label}
                     </p>
-                    <p className="mt-0.5 text-sm text-cream transition-colors group-hover:text-accent">
+                    <p className="mt-0.5 truncate text-sm text-cream transition-colors group-hover:text-accent">
                       {item.value}
                     </p>
                   </div>
@@ -209,7 +187,7 @@ export default function Contact() {
             </div>
           </div>
 
-          <div ref={formRef} className="lg:col-span-3">
+          <div ref={formRef} className="min-w-0 lg:col-span-3">
             <form onSubmit={handleSubmit} className="gradient-border h-full">
               <div className="gradient-border-inner p-6 md:p-8">
                 {status === "success" ? (
@@ -304,7 +282,7 @@ export default function Contact() {
                     >
                       {status === "sending"
                         ? "Sending…"
-                        : "Send message — I\u2019ll reply within 1–2 days"}
+                        : "Send message"}
                     </button>
                     <p className="mt-4 text-center text-xs text-muted">
                       Prefer email?{" "}

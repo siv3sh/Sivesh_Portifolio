@@ -1,9 +1,11 @@
-import { useEffect, useId, useState } from "react";
+import { lazy, Suspense, useEffect, useId, useState } from "react";
 import { createPortal } from "react-dom";
 import { animate } from "animejs";
 import { resume } from "../data/content";
 import { prefersReducedMotion } from "../lib/animeMotion";
-import ResumePreview from "./ResumePreview";
+
+const loadPreview = () => import("./ResumePreview");
+const ResumePreview = lazy(loadPreview);
 
 /**
  * Preview opens a creative in-site resume surface (ported to body so fixed
@@ -103,7 +105,18 @@ export default function ResumeActions({ className = "", variant = "default" }) {
             </div>
           </div>
 
-          <ResumePreview />
+          <Suspense
+            fallback={
+              <div
+                role="status"
+                className="flex min-h-[60vh] items-center justify-center bg-ink font-mono-tech text-[11px] tracking-[0.18em] text-muted uppercase"
+              >
+                Loading resume…
+              </div>
+            }
+          >
+            <ResumePreview />
+          </Suspense>
         </div>
       </div>,
       document.body
@@ -115,6 +128,8 @@ export default function ResumeActions({ className = "", variant = "default" }) {
         <button
           type="button"
           onClick={() => setOpen(true)}
+          onPointerEnter={loadPreview}
+          onFocus={loadPreview}
           className={`${btnBase} border border-border px-4 py-2.5 text-cream hover:border-accent hover:text-accent ${className}`}
         >
           Resume
@@ -124,6 +139,8 @@ export default function ResumeActions({ className = "", variant = "default" }) {
           <button
             type="button"
             onClick={() => setOpen(true)}
+          onPointerEnter={loadPreview}
+          onFocus={loadPreview}
             className={`${btnBase} border border-border px-5 py-2.5 text-cream hover:border-accent hover:text-accent`}
           >
             Preview resume

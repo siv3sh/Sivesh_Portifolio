@@ -18,39 +18,36 @@ import ScrollProgress from "./components/effects/ScrollProgress";
 import CursorField from "./components/effects/CursorField";
 import SystemBoot from "./components/effects/SystemBoot";
 import KineticWall from "./components/effects/KineticWall";
-import SmoothScroll from "./providers/SmoothScroll";
 
 export default function App() {
   return (
-    <SmoothScroll>
-      <ToastProvider>
-        <div className="relative min-h-screen bg-ink">
-          <SystemBoot />
-          <ScrollProgress />
-          <GlobalBackground />
-          <CursorField />
-          <CommandPalette />
+    <ToastProvider>
+      <div className="relative min-h-screen bg-ink">
+        <SystemBoot />
+        <ScrollProgress />
+        <GlobalBackground />
+        <CursorField />
+        <CommandPalette />
 
-          <div className="relative z-10">
-            <Navbar />
-            <main className="immersive-main">
-              <Hero />
-              <MarqueeStrip />
-              <TrustBar />
-              <About />
-              <KineticWall />
-              <Process />
-              <Skills />
-              <Projects />
-              <Experience />
-              <Faq />
-              <CtaBand />
-              <Contact />
-            </main>
-            <Footer />
-          </div>
+        <div className="relative z-10">
+          <Navbar />
+          <main className="immersive-main">
+            <Hero />
+            <MarqueeStrip />
+            <TrustBar />
+            <About />
+            <KineticWall />
+            <Process />
+            <Skills />
+            <Projects />
+            <Experience />
+            <Faq />
+            <CtaBand />
+            <Contact />
+          </main>
+          <Footer />
         </div>
-      </ToastProvider>
-    </SmoothScroll>
+      </div>
+    </ToastProvider>
   );
 }

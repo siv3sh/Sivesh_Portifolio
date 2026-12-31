@@ -42,7 +42,7 @@ export default function MarqueeStrip() {
           ) : (
             <span
               key={`${entry.key}-${i}`}
-              className="font-mono-tech text-xs font-medium tracking-[0.22em] text-accent/75 uppercase"
+              className="font-mono-tech text-xs font-medium tracking-[0.22em] text-accent uppercase"
             >
               {entry.label}
               <span className="mx-6 text-accent-2/30">◆</span>

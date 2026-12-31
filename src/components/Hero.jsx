@@ -10,6 +10,7 @@ import {
 import { prefersReducedMotion, revealOnScroll } from "../lib/animeMotion";
 import { socialLinks, heroStats, profile, heroCopy, resume } from "../data/content";
 import { brand } from "../data/brand";
+import Portrait from "./Portrait";
 import ResumeActions from "./ResumeActions";
 
 const GitHubIcon = () => (
@@ -83,7 +84,7 @@ export default function Hero() {
     const portrait = portraitRef.current;
 
     if (prefersReducedMotion()) {
-      animate([...reveals, ...stats, portrait].filter(Boolean), {
+      animate([...reveals, ...stats, roleEl, portrait].filter(Boolean), {
         opacity: 1,
         y: 0,
         duration: 1,
@@ -285,8 +286,8 @@ export default function Hero() {
               </p>
             </div>
 
-            <img
-              src="/sivesh-portrait.png?v=9"
+            <Portrait
+              sizes="(min-width: 1024px) 416px, (min-width: 640px) 320px, 240px"
               alt={`${profile.fullName}, ${profile.role}`}
               className="hero-portrait-img relative"
               width={682}

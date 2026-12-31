@@ -1,9 +1,8 @@
 import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SectionHeading from "./SectionHeading";
 import MagneticCard from "./effects/MagneticCard";
 import { experience } from "../data/content";
+import { prefersReducedMotion, riseOnScroll } from "../lib/animeMotion";
 
 export default function Experience() {
   const sectionRef = useRef(null);
@@ -14,45 +13,34 @@ export default function Experience() {
     const lineFill = lineFillRef.current;
     if (!section) return;
 
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const stops = [...section.querySelectorAll(".exp-item")].map((item) =>
+      riseOnScroll(item, item, { y: 22 })
+    );
 
-    const ctx = gsap.context(() => {
-      if (lineFill && !prefersReduced) {
-        gsap.fromTo(
-          lineFill,
-          { scaleY: 0 },
-          {
-            scaleY: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: section,
-              start: "top 65%",
-              end: "bottom 75%",
-              scrub: 0.6,
-            },
-          }
-        );
-      }
+    // The line fills as the section passes from 65% to 75% of the viewport height.
+    let frame = 0;
+    const fill = () => {
+      frame = 0;
+      const { top, height } = section.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const progress = (vh * 0.65 - top) / (height - vh * 0.1);
+      lineFill.style.transform = `scaleY(${Math.min(1, Math.max(0, progress))})`;
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(fill);
+    };
+    if (lineFill && !prefersReducedMotion()) {
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      onScroll();
+    }
 
-      if (!prefersReduced) {
-        gsap.utils.toArray(".exp-item").forEach((item, i) => {
-          gsap.from(item, {
-            y: 22,
-            opacity: 0,
-            duration: 0.75,
-            ease: "power3.out",
-            scrollTrigger: {
-              trigger: item,
-              start: "top 90%",
-              toggleActions: "play none none none",
-            },
-            delay: i * 0.04,
-          });
-        });
-      }
-    }, section);
-
-    return () => ctx.revert();
+    return () => {
+      stops.forEach((stop) => stop());
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   return (
@@ -73,7 +61,7 @@ export default function Experience() {
           >
             <div
               ref={lineFillRef}
-              className="h-full w-full origin-top bg-accent"
+              className="h-full w-full origin-top bg-accent transition-transform duration-500 ease-out"
               style={{ transform: "scaleY(0)" }}
             />
           </div>
@@ -94,7 +82,7 @@ export default function Experience() {
                   <MagneticCard tiltStrength={4}>
                     <div className="gradient-border neon-glow-hover">
                       <div className="gradient-border-inner p-6 md:p-8">
-                        <p className="font-mono-tech text-xs tracking-widest text-accent/60 uppercase">
+                        <p className="font-mono-tech text-xs tracking-widest text-accent uppercase">
                           {item.period}
                         </p>
                         <h3 className="mt-2 font-heading text-xl font-bold text-cream md:text-2xl">
