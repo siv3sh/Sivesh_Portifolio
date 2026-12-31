@@ -5,7 +5,8 @@ import { riseOnScroll } from "../lib/animeMotion";
 import { copyText, useToast } from "./Toast";
 
 const CONTACT_EMAIL = "hello@sivesh-pb.com";
-const FORMSUBMIT_ENDPOINT = `https://formsubmit.co/ajax/${CONTACT_EMAIL}`;
+// From web3forms.com, created for the email above. Web3Forms keys are meant to be public.
+const WEB3FORMS_KEY = "";
 
 const SEND_TIMEOUT_MS = 15000;
 
@@ -82,7 +83,7 @@ export default function Contact() {
     const timer = window.setTimeout(() => controller.abort(), SEND_TIMEOUT_MS);
 
     try {
-      const res = await fetch(FORMSUBMIT_ENDPOINT, {
+      const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         signal: controller.signal,
         headers: {
@@ -90,19 +91,17 @@ export default function Contact() {
           Accept: "application/json",
         },
         body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          from_name: "Portfolio website",
+          subject: `Portfolio inquiry from ${name}`,
           name,
           email,
           message,
-          _replyto: email,
-          _subject: `Portfolio inquiry from ${name}`,
-          _template: "table",
-          _captcha: "false",
         }),
       });
 
       const data = await res.json().catch(() => ({}));
-      // FormSubmit can answer 200 with success "false", for example before the address is confirmed.
-      if (!res.ok || String(data.success) !== "true") {
+      if (!res.ok || data.success !== true) {
         throw new Error("Not accepted");
       }
 
