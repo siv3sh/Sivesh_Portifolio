@@ -16,14 +16,12 @@ import { ToastProvider } from "./components/Toast";
 import GlobalBackground from "./components/effects/GlobalBackground";
 import ScrollProgress from "./components/effects/ScrollProgress";
 import CursorField from "./components/effects/CursorField";
-import SystemBoot from "./components/effects/SystemBoot";
 import KineticWall from "./components/effects/KineticWall";
 
 export default function App() {
   return (
     <ToastProvider>
       <div className="relative min-h-screen bg-ink">
-        <SystemBoot />
         <ScrollProgress />
         <GlobalBackground />
         <CursorField />

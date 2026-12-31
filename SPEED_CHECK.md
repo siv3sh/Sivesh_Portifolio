@@ -79,7 +79,7 @@ Blocking time uses software graphics here, so it is not a real-phone figure. INP
 
 ## Waiting for approval
 
-- Drop the start-up animation and build the page as ready HTML. The animation covers the page for up to about a second on a first visit. Free; removes a feature. Bigger gain than anything left.
+- Build the page as ready HTML, so it shows before JavaScript runs. Free. The start-up animation that stood in the way was removed on 31 December 2026.
 - Delete the unused 3D effect files and then `three`, `@react-three/*` and `gsap`. Visitors never download them; this only tidies the project.
 - Raise the 9 and 10 px labels to 11 or 12 px. Free; small visual change.
 - Add real-visitor speed monitoring. Possible cost, and a privacy note is needed.
