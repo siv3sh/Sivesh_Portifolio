@@ -37,7 +37,15 @@ const MailIcon = () => (
   </svg>
 );
 
-const iconMap = { GitHub: GitHubIcon, LinkedIn: LinkedInIcon, Email: MailIcon };
+const MediumIcon = () => (
+  <svg className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+    <ellipse cx="6.8" cy="12" rx="6.3" ry="6.4" />
+    <ellipse cx="17" cy="12" rx="3.2" ry="6" />
+    <ellipse cx="22.4" cy="12" rx="1.1" ry="5.4" />
+  </svg>
+);
+
+const iconMap = { GitHub: GitHubIcon, LinkedIn: LinkedInIcon, Medium: MediumIcon, Email: MailIcon };
 
 function runStatCounters(statNodes) {
   statNodes.forEach((stat) => {

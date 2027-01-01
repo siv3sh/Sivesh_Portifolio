@@ -114,6 +114,7 @@ export const idealClients = [
 export const socialLinks = [
   { label: "GitHub", href: "https://github.com/siv3sh" },
   { label: "LinkedIn", href: "https://linkedin.com/in/siv3sh" },
+  { label: "Medium", href: "https://medium.com/@sivesh.pb" },
   { label: "Email", href: "mailto:hello@sivesh-pb.com" },
 ];
 
