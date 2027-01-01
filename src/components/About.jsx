@@ -296,6 +296,9 @@ export default function About() {
                 product — with {profile.fullName} you get one point of contact who owns
                 delivery and keeps you informed every step.
               </p>
+              <p data-about-copy className="opacity-0">
+                <a href="/about" className="link-underline">More about {profile.fullName}</a>
+              </p>
             </div>
 
             <ul ref={listRef} className="mt-8 space-y-3">

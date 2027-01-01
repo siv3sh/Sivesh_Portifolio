@@ -1,13 +1,11 @@
-import { brand } from "../data/brand";
 import { profile } from "../data/content";
+import { PageFooter, PageHeader } from "../components/PageFrame";
+import { body, h2, label } from "../lib/pageStyles";
 import { caseStudies } from "./data";
 
 // Built to plain HTML by scripts/prerender.mjs. No JavaScript runs on these pages,
 // so links are ordinary links and nothing here can use effects or handlers.
 
-const label = "font-mono-tech text-[11px] tracking-[0.16em] uppercase";
-const h2 = "font-heading text-2xl leading-tight font-medium tracking-[-0.03em] text-cream md:text-[2rem]";
-const body = "text-base leading-relaxed text-cream-muted md:text-lg";
 
 function Section({ section }) {
   return (
@@ -64,19 +62,7 @@ export default function CaseStudyPage({ study }) {
 
   return (
     <div className="min-h-screen bg-ink">
-      <header className="border-b border-border">
-        <nav className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-4" aria-label="Main">
-          <a href="/" className="flex items-center gap-3">
-            <span className={`${label} flex h-9 w-9 shrink-0 items-center justify-center border border-[var(--color-border-strong)] text-accent`} aria-hidden="true">
-              {brand.monogram}
-            </span>
-            <span className="font-heading text-base font-medium tracking-[-0.03em] text-cream sm:text-lg">
-              {profile.fullName}
-            </span>
-          </a>
-          <a href="/#contact" className="btn-neon px-4 py-2.5">Hire me</a>
-        </nav>
-      </header>
+      <PageHeader />
 
       <main className="mx-auto max-w-6xl px-6">
         <div className="py-10 md:py-16">
@@ -139,7 +125,7 @@ export default function CaseStudyPage({ study }) {
         <section className="border-t border-border py-12 md:py-16">
           <h2 className={h2}>{study.cta}</h2>
           <p className={`${body} mt-4 max-w-2xl`}>
-            I&apos;m {profile.fullName}, an AI engineer. Tell me about the problem, and we can go through it in a free
+            I&apos;m <a href="/about" className="text-cream underline decoration-accent underline-offset-4 hover:text-accent">{profile.fullName}</a>, an AI engineer. Tell me about the problem, and we can go through it in a free
             30-minute call.
           </p>
           <a href="/#contact" className="btn-neon mt-6 px-5 py-3">Book a free call</a>
@@ -159,12 +145,7 @@ export default function CaseStudyPage({ study }) {
         </section>
       </main>
 
-      <footer className="border-t border-border">
-        <div className="mx-auto flex max-w-6xl flex-wrap justify-between gap-4 px-6 py-8 text-sm text-muted">
-          <a href="/" className="hover:text-accent">{profile.fullName}, {profile.role}</a>
-          <a href="https://nuential.com" className="hover:text-accent">Nuential</a>
-        </div>
-      </footer>
+      <PageFooter />
     </div>
   );
 }
