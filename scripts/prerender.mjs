@@ -31,6 +31,9 @@ const shared = (template.match(/<(?:meta charset|meta name="(?:viewport|theme-co
   .filter((tag) => !/rel="(?:canonical|modulepreload)"|as="image"/.test(tag));
 if (!shared.some((tag) => tag.includes('rel="stylesheet"'))) throw new Error("No stylesheet found in dist/index.html");
 
+// Google rejects a profile page date that has no time and time zone.
+const midnight = (day) => `${day}T00:00:00+05:30`;
+
 async function writePage({ path, title, description, type, image, jsonLd, body }) {
   const url = `${site}${path}`;
   const page = `<!doctype html>
@@ -73,8 +76,8 @@ for (const study of caseStudies) {
         headline: study.title,
         description: study.description,
         image,
-        datePublished: study.published,
-        dateModified: study.updated,
+        datePublished: midnight(study.published),
+        dateModified: midnight(study.updated),
         mainEntityOfPage: url,
         inLanguage: "en",
         author: { "@type": "Person", "@id": `${site}/#person`, name: "Sivesh PB", url: `${site}/` },
@@ -114,7 +117,7 @@ await writePage({
         "@id": `${aboutUrl}#page`,
         url: aboutUrl,
         name: about.title,
-        dateModified: about.updated,
+        dateModified: midnight(about.updated),
         inLanguage: "en",
         mainEntity: {
           "@type": "Person",
